@@ -1,0 +1,2893 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I can angry in this page</title>
+    <!-- Google Fonts: Montserrat & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        montserrat: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        // Variabel dinamis untuk mendukung perubahan tema warna kustom dan dark mode
+                        spiral: {
+                            bg: 'var(--spiral-bg)',       
+                            paleBg: 'var(--spiral-pale-bg)',   
+                            softGreen: 'var(--spiral-soft-green)', 
+                            skyline: 'var(--spiral-skyline)',  
+                            light: 'var(--spiral-light)',    
+                            main: 'var(--spiral-main)',     
+                            greenery: 'var(--spiral-greenery)', 
+                            text: 'var(--spiral-text)',
+                            border: 'var(--spiral-border)',
+                            card: 'var(--spiral-card)',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        :root {
+            /* Warna Default Terinspirasi dari Hawaii Palette (Cerah) */
+            --spiral-bg: #F3F7F8;       
+            --spiral-pale-bg: #E9F1F2;   
+            --spiral-soft-green: #EDF4F2; 
+            --spiral-skyline: #4D6A75;  
+            --spiral-light: #7298A6;    
+            --spiral-main: #4E8577;     
+            --spiral-greenery: #56612E; 
+            --spiral-text: #1E293B;
+            --spiral-border: #E2E8F0;
+            --spiral-card: #FFFFFF;
+            --sidebar-bg: #FFFFFF;
+            --sidebar-text: #334155;
+            --sidebar-border: #E2E8F0;
+        }
+        
+        /* Dark Mode CSS Variables */
+        body.dark {
+            --spiral-bg: #121819;       
+            --spiral-pale-bg: #1C2426;   
+            --spiral-soft-green: #192724; 
+            --spiral-text: #F1F5F9;
+            --spiral-border: #2D3D40;
+            --spiral-card: #182022;
+            --sidebar-bg: #141A1C;
+            --sidebar-text: #CBD5E1;
+            --sidebar-border: #243033;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(77, 106, 117, 0.05);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(78, 133, 119, 0.3);
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(78, 133, 119, 0.5);
+        }
+        canvas {
+            touch-action: none;
+        }
+        
+        /* Efek gerigi prangko yang realistis dan transparan */
+        .stamp-outer-frame {
+            background-color: transparent;
+            position: relative;
+            padding: 16px;
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.15));
+        }
+        
+        .stamp-perforations {
+            background-image: 
+                radial-gradient(circle at 0px 8px, transparent 5px, currentColor 6px),
+                radial-gradient(circle at 100% 8px, transparent 5px, currentColor 6px),
+                radial-gradient(circle at 8px 0px, transparent 5px, currentColor 6px),
+                radial-gradient(circle at 8px 100%, transparent 5px, currentColor 6px);
+            background-size: 100% 16px, 100% 16px, 16px 100%, 16px 100%;
+            background-repeat: repeat-y, repeat-y, repeat-x, repeat-x;
+        }
+        
+        /* Bingkai Strip Film */
+        .film-strip {
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            border: 12px solid currentColor;
+            border-bottom: 24px solid currentColor;
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-spiral-bg font-sans text-spiral-text h-screen overflow-hidden flex flex-col md:flex-row transition-colors duration-300">
+
+    <aside class="w-full md:w-80 bg-[var(--sidebar-bg)] text-[var(--sidebar-text)] flex flex-col h-1/4 md:h-full border-r border-[var(--sidebar-border)] z-20 shrink-0 shadow-sm transition-colors duration-300">
+        <!-- Logo & Judul -->
+        <div class="p-4 md:p-6 border-b border-[var(--sidebar-border)] flex justify-between items-center shrink-0">
+            <div class="flex items-center gap-3">
+                <div id="header-avatar-letters" class="w-10 h-10 rounded-xl bg-spiral-main flex items-center justify-center shadow-lg shadow-spiral-main/30 text-white font-montserrat font-bold text-sm">
+                    FQ
+                </div>
+                <div>
+                    <h1 class="font-montserrat font-extrabold text-sm leading-tight text-spiral-skyline tracking-wide">I CAN ANGRY</h1>
+                    <p class="text-[10px] text-spiral-main font-semibold tracking-widest uppercase">IN THIS PAGE</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <!-- Tombol Pengaturan Tema Ringkas -->
+                <button onclick="toggleVisualCustomizer()" class="text-spiral-skyline hover:text-spiral-main p-1.5 rounded-lg hover:bg-spiral-paleBg transition" title="Pengaturan Tampilan">
+                    <i class="fa-solid fa-palette text-sm"></i>
+                </button>
+                <button onclick="switchTab('welcome')" class="md:hidden text-spiral-skyline hover:text-spiral-main">
+                    <i class="fa-solid fa-house"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-4 space-y-6 flex flex-row md:flex-col gap-2 md:gap-0">
+            <div class="w-full space-y-1">
+                <button onclick="switchTab('welcome')" id="nav-welcome" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-spiral-paleBg text-spiral-skyline font-semibold text-sm transition-all duration-200 shadow-sm">
+                    <i class="fa-solid fa-circle-info text-spiral-main"></i>
+                    <span class="hidden md:inline">About This Web</span>
+                </button>
+                <button onclick="switchTab('whiteboard')" id="nav-whiteboard" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-500 hover:bg-spiral-paleBg/50 hover:text-spiral-skyline font-medium text-sm transition-all duration-200">
+                    <i class="fa-solid fa-palette text-slate-400"></i>
+                    <span class="hidden md:inline">Whiteboard</span>
+                </button>
+                <button onclick="switchTab('journal')" id="nav-journal" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-500 hover:bg-spiral-paleBg/50 hover:text-spiral-skyline font-medium text-sm transition-all duration-200">
+                    <i class="fa-solid fa-pen-nib text-slate-400"></i>
+                    <span class="hidden md:inline">Journal</span>
+                </button>
+                <button onclick="switchTab('stamp')" id="nav-stamp" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-500 hover:bg-spiral-paleBg/50 hover:text-spiral-skyline font-medium text-sm transition-all duration-200">
+                    <i class="fa-solid fa-ticket text-slate-400"></i>
+                    <span class="hidden md:inline">Stamp</span>
+                </button>
+                <button onclick="switchTab('photobox')" id="nav-photobox" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-500 hover:bg-spiral-paleBg/50 hover:text-spiral-skyline font-medium text-sm transition-all duration-200">
+                    <i class="fa-solid fa-camera-retro text-slate-400"></i>
+                    <span class="hidden md:inline">Capture Moment</span>
+                </button>
+                <button onclick="switchTab('habits')" id="nav-habits" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-500 hover:bg-spiral-paleBg/50 hover:text-spiral-skyline font-medium text-sm transition-all duration-200">
+                    <i class="fa-solid fa-clipboard-list text-slate-400"></i>
+                    <span class="hidden md:inline">Habits</span>
+                </button>
+                <button onclick="switchTab('about')" id="nav-about" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-500 hover:bg-spiral-paleBg/50 hover:text-spiral-skyline font-medium text-sm transition-all duration-200">
+                    <i class="fa-solid fa-circle-user text-slate-400"></i>
+                    <span class="hidden md:inline">About Me</span>
+                </button>
+            </div>
+
+            <!-- Simulasi Chat Rooms List -->
+            <div class="hidden md:block pt-4 border-t border-[var(--sidebar-border)] w-full">
+                <div class="flex justify-between items-center mb-3 px-2">
+                    <span class="text-xs font-bold text-slate-400 tracking-wider uppercase">Simulasi Chat</span>
+                    <button onclick="openNewChatModal()" class="w-6 h-6 rounded-md bg-spiral-paleBg hover:bg-spiral-main hover:text-white flex items-center justify-center transition-all duration-150">
+                        <i class="fa-solid fa-plus text-xs"></i>
+                    </button>
+                </div>
+                <div id="chat-list-container" class="space-y-1"></div>
+            </div>
+        </div>
+
+        <div class="p-3 md:hidden border-t border-[var(--sidebar-border)] flex items-center justify-center shrink-0">
+            <button onclick="openNewChatModal()" class="px-3 py-1.5 bg-spiral-main text-white rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-sm">
+                <i class="fa-solid fa-plus"></i> Ruang Obrolan Baru
+            </button>
+        </div>
+
+        <div class="p-4 bg-spiral-paleBg/50 border-t border-[var(--sidebar-border)] hidden md:flex items-center gap-3 shrink-0">
+            <div class="w-9 h-9 rounded-full bg-spiral-paleBg border-2 border-spiral-main flex items-center justify-center text-spiral-main font-bold text-sm shadow-inner" id="footer-avatar">
+                FQ
+            </div>
+            <div class="flex-1 min-w-0">
+                <p class="text-xs font-bold truncate text-spiral-text" id="footer-owner-name">Fariha Qonita Salma</p>
+                <p class="text-[10px] text-slate-400 truncate" id="footer-owner-email">farihaqonita05@gmail.com</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT WINDOW -->
+    <main class="flex-1 flex flex-col h-3/4 md:h-full relative overflow-hidden bg-spiral-bg transition-colors duration-300">
+        
+        <!-- Tab 1: About This Web -->
+        <section id="tab-welcome" class="flex-1 overflow-y-auto p-6 md:p-12 flex flex-col justify-center items-center">
+            <div class="max-w-3xl w-full text-center space-y-8 my-auto">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-spiral-main/10 text-spiral-main font-semibold text-xs mb-4">
+                    <span class="w-2 h-2 rounded-full bg-spiral-skyline animate-pulse"></span>
+                    Tempat Melepas Stres & Merayakan Self-Love Minimalis
+                </div>
+
+                <h2 class="font-montserrat font-extrabold text-4xl md:text-5xl text-spiral-skyline leading-tight">
+                    I Can Angry In This Page
+                </h2>
+                <p class="text-base text-slate-500 leading-relaxed max-w-2xl mx-auto font-medium">
+                    Kemarahan adalah badai alami. Namun menumpahkannya langsung bisa merusak hubungan di dunia nyata. 
+                    Di sini, kamu bisa meluapkan semuanya dengan cara yang aman dan sehat, lalu bertransisi perlahan menuju <span class="text-spiral-main font-bold">Self-Love</span>.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-6 gap-4 pt-6">
+                    <div class="bg-spiral-card p-5 rounded-2xl shadow-md border border-spiral-border text-left space-y-2 hover:shadow-lg transition">
+                        <div class="w-10 h-10 rounded-xl bg-spiral-skyline/10 text-spiral-skyline flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-comments"></i>
+                        </div>
+                        <h4 class="font-bold text-spiral-text text-xs">Simulasi Chat</h4>
+                        <p class="text-[11px] text-slate-400 leading-relaxed">Kirim unek-unek tanpa sensor kepada siapa saja tanpa takut terkirim nyata.</p>
+                    </div>
+                    <div class="bg-spiral-card p-5 rounded-2xl shadow-md border border-spiral-border text-left space-y-2 hover:shadow-lg transition">
+                        <div class="w-10 h-10 rounded-xl bg-spiral-main/10 text-spiral-main flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-palette"></i>
+                        </div>
+                        <h4 class="font-bold text-spiral-text text-xs">Whiteboard</h4>
+                        <p class="text-[11px] text-slate-400 leading-relaxed">Goreskan coretan emosimu dengan kuas multiwarna. Simpan karyamu kapan saja.</p>
+                    </div>
+                    <div class="bg-spiral-card p-5 rounded-2xl shadow-md border border-spiral-border text-left space-y-2 hover:shadow-lg transition">
+                        <div class="w-10 h-10 rounded-xl bg-spiral-greenery/10 text-spiral-greenery flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-pen-nib"></i>
+                        </div>
+                        <h4 class="font-bold text-spiral-text text-xs">Journal</h4>
+                        <p class="text-[11px] text-slate-400 leading-relaxed">Akses kombinasi pertanyaan refleksi mendalam untuk melegakan kepalamu.</p>
+                    </div>
+                    <div class="bg-spiral-card p-5 rounded-2xl shadow-md border border-spiral-border text-left space-y-2 hover:shadow-lg transition">
+                        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-ticket"></i>
+                        </div>
+                        <h4 class="font-bold text-spiral-text text-xs">Stamp</h4>
+                        <p class="text-[11px] text-slate-400 leading-relaxed">Kunci kenangan bahagia dengan bingkai stempel transparan bergelombang sejati.</p>
+                    </div>
+                    <div class="bg-spiral-card p-5 rounded-2xl shadow-md border border-spiral-border text-left space-y-2 hover:shadow-lg transition">
+                        <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-camera-retro"></i>
+                        </div>
+                        <h4 class="font-bold text-spiral-text text-xs">Capture Moment</h4>
+                        <p class="text-[11px] text-slate-400 leading-relaxed">Ciptakan strip foto multi-spot dengan bingkai dinamis dan kalimat self-love indah!</p>
+                    </div>
+                    <div class="bg-spiral-card p-5 rounded-2xl shadow-md border border-spiral-border text-left space-y-2 hover:shadow-lg transition">
+                        <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-clipboard-list"></i>
+                        </div>
+                        <h4 class="font-bold text-spiral-text text-xs">Habits</h4>
+                        <p class="text-[11px] text-slate-400 leading-relaxed">Bangun rutinitas harian positif yang menjaga kesehatan fisik & mentalmu.</p>
+                    </div>
+                </div>
+
+                <div class="pt-6 flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="switchTab('chat-default')" class="px-8 py-4 bg-spiral-main hover:bg-spiral-light text-white font-semibold rounded-2xl shadow-md transition-all duration-150">
+                        Mulai Simulasi Chat
+                    </button>
+                    <button onclick="switchTab('photobox')" class="px-8 py-4 bg-spiral-card hover:bg-spiral-paleBg text-spiral-skyline border border-spiral-border font-semibold rounded-2xl transition-all duration-150">
+                        Coba Capture Moment Self-Love
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 2: Simulasi Chat -->
+        <section id="tab-chat" class="hidden flex-1 flex flex-col h-full bg-spiral-card animate-fade-in">
+            <div class="bg-spiral-bg px-6 py-4 border-b border-spiral-border flex items-center justify-between shadow-sm shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-spiral-main text-white flex items-center justify-center font-bold" id="chat-header-avatar">S</div>
+                    <div>
+                        <h3 class="font-bold text-spiral-text" id="chat-header-title">Unsent Space</h3>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-spiral-light animate-pulse"></span>
+                            <span class="text-xs text-slate-400 font-medium">Ruang Ketik Rahasia (Aman, Tanpa Server)</span>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <button onclick="clearCurrentChatHistory()" class="px-3 py-1.5 text-xs text-red-600 hover:bg-red-50 rounded-lg font-bold transition">
+                        <i class="fa-solid fa-trash-can mr-1"></i> Bersihkan Riwayat Chat
+                    </button>
+                </div>
+            </div>
+
+            <div id="chat-messages-area" class="flex-1 overflow-y-auto p-6 space-y-4 bg-spiral-bg/30"></div>
+
+            <div class="p-4 bg-spiral-card border-t border-spiral-border shrink-0">
+                <div class="max-w-4xl mx-auto flex items-center gap-3 bg-spiral-bg rounded-2xl border border-spiral-border p-2 focus-within:ring-2 focus-within:ring-spiral-light transition-all">
+                    <input type="text" id="chat-input-message" placeholder="Tuliskan semua kemarahanmu tanpa sensor di sini..." class="flex-1 bg-transparent px-4 py-3 text-sm focus:outline-none text-spiral-text">
+                    <button onclick="sendFakeChatMessage()" class="w-11 h-11 bg-spiral-main hover:bg-spiral-skyline text-white rounded-xl flex items-center justify-center transition-all duration-150">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 3: Whiteboard -->
+        <section id="tab-whiteboard" class="hidden flex-1 overflow-y-auto p-6 md:p-8 flex flex-col h-full bg-spiral-card">
+            <div class="max-w-5xl mx-auto w-full flex-1 flex flex-col gap-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 shrink-0">
+                    <div>
+                        <h2 class="font-montserrat font-bold text-2xl text-spiral-skyline" id="whiteboard-title-label">Papan Coretan Emosi</h2>
+                        <p class="text-sm text-slate-500">Gambarkan amarah kasarmu di sini untuk meredakan gejolak di dada.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="cancelWhiteboardEdit()" id="btn-cancel-draw-edit" class="hidden px-4 py-2 bg-red-100 hover:bg-red-200 text-red-700 rounded-xl font-medium text-sm transition">
+                            Batal Edit
+                        </button>
+                        <button onclick="clearWhiteboard()" class="px-4 py-2 bg-spiral-paleBg hover:bg-spiral-border text-spiral-text rounded-xl font-medium text-sm transition">
+                            Reset Kanvas
+                        </button>
+                        <button onclick="saveWhiteboardToGallery()" id="btn-save-draw" class="px-4 py-2 bg-spiral-main hover:bg-spiral-light text-white rounded-xl font-medium text-sm transition shadow-md">
+                            <i class="fa-solid fa-floppy-disk mr-1.5"></i> Simpan ke Galeri
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 flex-1 min-h-[400px]">
+                    <div class="lg:col-span-3 bg-spiral-bg p-4 rounded-2xl border border-spiral-border flex flex-col shadow-sm relative">
+                        <div class="w-full flex-1 min-h-[350px] relative" id="canvas-wrapper">
+                            <canvas id="whiteboard-canvas" class="absolute inset-0 w-full h-full border border-spiral-border rounded-xl bg-spiral-card cursor-crosshair"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="bg-spiral-card p-5 rounded-2xl border border-spiral-border shadow-sm space-y-4">
+                            <h4 class="font-bold text-spiral-skyline text-sm">Pengaturan Kuas</h4>
+                            <div class="space-y-2">
+                                <label class="text-xs text-slate-400 font-medium">Pilihan Warna:</label>
+                                <div class="grid grid-cols-5 gap-2">
+                                    <button onclick="changeBrushColor('#4D6A75')" class="w-8 h-8 rounded-full bg-[#4D6A75] border-2 border-white ring-2 ring-spiral-skyline" id="color-1"></button>
+                                    <button onclick="changeBrushColor('#4E8577')" class="w-8 h-8 rounded-full bg-[#4E8577] border-2 border-white" id="color-2"></button>
+                                    <button onclick="changeBrushColor('#56612E')" class="w-8 h-8 rounded-full bg-[#56612E] border-2 border-white" id="color-3"></button>
+                                    <button onclick="changeBrushColor('#7E694F')" class="w-8 h-8 rounded-full bg-[#7E694F] border-2 border-white" id="color-4"></button>
+                                    <button onclick="changeBrushColor('#ef4444')" class="w-8 h-8 rounded-full bg-red-500 border-2 border-white" id="color-5"></button>
+                                </div>
+                            </div>
+                            <div class="space-y-2 pt-2">
+                                <div class="flex justify-between text-xs text-slate-400 font-medium">
+                                    <span>Ukuran Kuas:</span>
+                                    <span id="brush-size-display">5px</span>
+                                </div>
+                                <input type="range" id="brush-size-slider" min="2" max="30" value="5" class="w-full h-1.5 bg-spiral-paleBg rounded-lg appearance-none cursor-pointer accent-spiral-main">
+                            </div>
+                        </div>
+
+                        <div class="bg-spiral-skyline/10 p-5 rounded-2xl border border-spiral-skyline/20 space-y-3">
+                            <h4 class="font-bold text-spiral-skyline text-sm">Terapi Corat-coret</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">
+                                Coretan tak beraturan saat kesal membantu menyalurkan stres dari sistem sarafmu secara instan.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-6 border-t border-spiral-border shrink-0">
+                    <h3 class="font-montserrat font-bold text-xl text-spiral-skyline mb-4">Galeri Coretan Emosi</h3>
+                    <div id="gallery-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 4: Journal -->
+        <section id="tab-journal" class="hidden flex-1 overflow-y-auto p-6 md:p-8 flex flex-col h-full bg-spiral-bg/20">
+            <div class="max-w-4xl mx-auto w-full space-y-8">
+                <div class="bg-gradient-to-r from-spiral-skyline to-spiral-main p-6 md:p-8 rounded-3xl text-white shadow-md flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
+                    <div class="space-y-2 relative z-10 text-center md:text-left">
+                        <span class="bg-white/20 text-white font-bold text-xs px-3 py-1 rounded-full uppercase tracking-wider">Breathe In, Breathe Out</span>
+                        <h3 class="font-montserrat font-extrabold text-2xl md:text-3xl">Aku Ingin Lebih Lega</h3>
+                        <p class="text-sm text-white/90 max-w-md">Menuliskan kekesalan dalam untaian kalimat adalah cara terbaik mengeluarkan beban dari pundakmu.</p>
+                    </div>
+                    <div class="bg-white text-spiral-main font-bold px-6 py-3 rounded-2xl text-center shadow shadow-slate-100 cursor-default shrink-0">
+                        Mengungkapan & Melegakan
+                    </div>
+                </div>
+
+                <div class="bg-spiral-card p-6 md:p-8 rounded-2xl border border-spiral-border shadow-sm space-y-6">
+                    <div>
+                        <div class="flex items-center gap-2 text-spiral-main font-bold text-xs uppercase tracking-wider mb-2">
+                            <i class="fa-solid fa-circle-question"></i> Pertanyaan Refleksi Dinamis
+                        </div>
+                        <h3 id="journal-question" class="font-montserrat font-bold text-lg md:text-xl text-spiral-text leading-relaxed">
+                            "Apa pemicu utama amarahmu saat ini, dan bagaimana kamu menyalurkannya dengan baik?"
+                        </h3>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label for="journal-text" class="text-xs font-bold text-slate-400 uppercase">Tuliskan Pemikiran & Refleksimu:</label>
+                        <textarea id="journal-text" rows="5" placeholder="Tuangkan isi kepalamu tanpa ragu..." class="w-full p-4 rounded-xl border border-spiral-border bg-spiral-bg/30 text-spiral-text focus:ring-2 focus:ring-spiral-light focus:outline-none transition"></textarea>
+                    </div>
+
+                    <div class="flex justify-between items-center">
+                        <div class="flex gap-2">
+                            <button onclick="generateRandomQuestion()" class="text-xs text-spiral-main hover:text-spiral-skyline font-bold transition">
+                                <i class="fa-solid fa-rotate-right mr-1.5"></i> Acak Pertanyaan Baru
+                            </button>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="cancelJournalEdit()" id="btn-cancel-journal" class="hidden px-4 py-2 bg-spiral-paleBg hover:bg-spiral-border text-spiral-text rounded-xl text-xs font-bold transition">
+                                Batal Edit
+                            </button>
+                            <button onclick="saveJournalEntry()" id="btn-save-journal" class="px-6 py-3 bg-spiral-main hover:bg-spiral-skyline text-white font-bold rounded-xl transition shadow-md">
+                                Simpan Jurnal
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <h3 class="font-montserrat font-bold text-xl text-spiral-skyline">Riwayat Jurnal</h3>
+                    <div id="journal-list" class="space-y-4"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 5: Stamp -->
+        <section id="tab-stamp" class="hidden flex-1 overflow-y-auto p-6 md:p-8 flex flex-col h-full bg-spiral-bg/10">
+            <div class="max-w-5xl mx-auto w-full flex-1 flex flex-col gap-6">
+                <!-- Header -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 shrink-0">
+                    <div>
+                        <h2 class="font-montserrat font-bold text-2xl text-spiral-skyline" id="stamp-title-label">Stamp Kebahagiaan</h2>
+                        <p class="text-sm text-slate-500">Bingkai hal-hal baik untuk merayakan kegembiraan dan mengingat momen terbaikmu.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="cancelStampEdit()" id="btn-cancel-stamp" class="hidden px-4 py-2 bg-red-100 hover:bg-red-200 text-red-700 rounded-xl font-medium text-sm transition">
+                            Batal Edit
+                        </button>
+                        <button onclick="resetStampCreator()" class="px-4 py-2 bg-spiral-paleBg hover:bg-spiral-border text-spiral-text rounded-xl font-medium text-sm transition">
+                            Reset Pembuat
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <!-- Generator Sektor Kiri -->
+                    <div class="lg:col-span-5 bg-spiral-card p-6 rounded-2xl border border-spiral-border shadow-sm space-y-4">
+                        <h3 class="font-montserrat font-bold text-sm text-spiral-skyline border-b border-spiral-border pb-2">1. Desain Stamp Bahagiamu</h3>
+                        
+                        <!-- Pilihan Sumber Gambar -->
+                        <div class="grid grid-cols-2 gap-2">
+                            <button id="btn-src-file" onclick="setStampSource('file')" class="py-2 text-xs font-bold rounded-lg border-2 border-spiral-main bg-spiral-main text-white">
+                                <i class="fa-solid fa-file-arrow-up mr-1"></i> Unggah File
+                            </button>
+                            <button id="btn-src-cam" onclick="setStampSource('camera')" class="py-2 text-xs font-bold rounded-lg border-2 border-spiral-border text-slate-400 hover:border-spiral-main hover:text-spiral-main">
+                                <i class="fa-solid fa-camera mr-1"></i> Gunakan Kamera
+                            </button>
+                        </div>
+
+                        <!-- Unggah Foto -->
+                        <div id="stamp-file-input-container" class="space-y-2">
+                            <label class="text-xs font-bold text-slate-400 block uppercase">Pilih Foto:</label>
+                            <input type="file" id="stamp-image-upload" accept="image/*" class="w-full text-xs text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-spiral-skyline/10 file:text-spiral-skyline hover:file:bg-spiral-skyline/20">
+                        </div>
+
+                        <!-- Kamera Live -->
+                        <div id="stamp-camera-container" class="hidden space-y-2">
+                            <label class="text-xs font-bold text-slate-400 block uppercase">Kamera Live:</label>
+                            <div class="relative rounded-xl overflow-hidden bg-black aspect-video">
+                                <video id="camera-feed" autoplay playsinline class="w-full h-full object-cover"></video>
+                            </div>
+                            <button onclick="captureCameraPhoto()" class="w-full py-2 bg-slate-800 hover:bg-spiral-main text-white text-xs font-bold rounded-lg transition">
+                                Tangkap Gambar
+                            </button>
+                        </div>
+
+                        <!-- Kontrol Pembesaran dan Pergeseran Gambar -->
+                        <div class="space-y-3 pt-2">
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold text-slate-400 mb-1">
+                                    <span>Skala Pembesaran:</span>
+                                    <span id="stamp-zoom-val">100%</span>
+                                </div>
+                                <input type="range" id="stamp-zoom-slider" min="50" max="300" value="100" class="w-full accent-spiral-main h-1 bg-slate-200 rounded-lg cursor-pointer">
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Geser Horisontal (X):</label>
+                                    <input type="range" id="stamp-x-slider" min="-150" max="150" value="0" class="w-full accent-spiral-main h-1 bg-slate-200 rounded-lg cursor-pointer">
+                                </div>
+                                <div>
+                                    <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Geser Vertikal (Y):</label>
+                                    <input type="range" id="stamp-y-slider" min="-150" max="150" value="0" class="w-full accent-spiral-main h-1 bg-slate-200 rounded-lg cursor-pointer">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Parameter Estetika Bingkai Stamp -->
+                        <div class="space-y-3 border-t border-spiral-border pt-3">
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Warna Stamp:</label>
+                                    <div class="flex gap-1.5 flex-wrap">
+                                        <button onclick="setStampFrameColor('#4E8577')" class="w-6 h-6 rounded bg-[#4E8577] border border-white shadow-sm" title="Deep Ocean"></button>
+                                        <button onclick="setStampFrameColor('#4D6A75')" class="w-6 h-6 rounded bg-[#4D6A75] border border-white shadow-sm"></button>
+                                        <button onclick="setStampFrameColor('#56612E')" class="w-6 h-6 rounded bg-[#56612E] border border-white shadow-sm"></button>
+                                        <button onclick="setStampFrameColor('#7E694F')" class="w-6 h-6 rounded bg-[#7E694F] border border-white shadow-sm"></button>
+                                        <button onclick="setStampFrameColor('#E07A5F')" class="w-6 h-6 rounded bg-[#E07A5F] border border-white shadow-sm" title="Terracotta"></button>
+                                        <button onclick="setStampFrameColor('#3D5A80')" class="w-6 h-6 rounded bg-[#3D5A80] border border-white shadow-sm" title="Slate Blue"></button>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Nilai / Nominal:</label>
+                                    <input type="text" id="stamp-postage-value" value="HAPPY" class="w-full px-2 py-1 text-xs border border-spiral-border bg-spiral-bg text-spiral-text rounded focus:outline-none focus:ring-1 focus:ring-spiral-main font-bold">
+                                </div>
+                            </div>
+
+                            <div class="space-y-1">
+                                <label for="stamp-desc" class="text-xs font-bold text-slate-400 block">Apa yang membuatmu bahagia di foto ini?</label>
+                                <input type="text" id="stamp-desc" placeholder="Secangkir kopi, senyum manis, matahari sore..." class="w-full px-3 py-2 text-xs border border-spiral-border bg-spiral-bg text-spiral-text rounded-xl focus:outline-none focus:ring-1 focus:ring-spiral-main">
+                            </div>
+                        </div>
+
+                        <button onclick="generateAndSaveStamp()" id="btn-save-stamp" class="w-full py-3 bg-spiral-main hover:bg-spiral-light text-white text-xs font-bold rounded-xl transition shadow-md uppercase tracking-wider">
+                            Simpan Stamp ke Album
+                        </button>
+                    </div>
+
+                    <!-- Pratinjau Interaktif Bergelombang Sejati -->
+                    <div class="lg:col-span-7 flex flex-col items-center justify-center p-6 bg-spiral-bg border border-spiral-border rounded-2xl min-h-[400px]">
+                        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Pratinjau Stamp Bergelombang</h4>
+                        
+                        <!-- Wrapper dengan gerigi radial-gradient persis seperti prangko nyata (Tanpa kotak putih di pojok) -->
+                        <div class="stamp-outer-frame w-64 aspect-[3/3.8] flex flex-col justify-between" id="stamp-live-frame-wrapper" style="color: #4E8577;">
+                            <!-- Lapisan gerigi berulang -->
+                            <div class="absolute inset-0 stamp-perforations pointer-events-none rounded-md" style="color: inherit;"></div>
+                            
+                            <!-- Isi dalam stampel -->
+                            <div class="flex-1 m-2 p-3 bg-white flex flex-col justify-between rounded-sm relative overflow-hidden">
+                                <div class="flex justify-between items-center text-[10px] font-extrabold tracking-widest" id="stamp-live-brand" style="color: #4E8577;">
+                                    <span>I CAN ANGRY</span>
+                                    <span id="stamp-live-cost" class="font-bold">HAPPY</span>
+                                </div>
+
+                                <div class="flex-1 my-2 bg-slate-100 border border-slate-200 overflow-hidden relative rounded-md">
+                                    <img id="stamp-preview-img" src="https://placehold.co/400x500/4E8577/ffffff?text=Momen+Indahmu" class="absolute object-cover w-full h-full" style="transform: scale(1) translate(0px, 0px);">
+                                </div>
+
+                                <div class="text-[9px] text-center font-montserrat font-bold text-slate-500 truncate uppercase mt-1" id="stamp-live-desc-text">
+                                    Energi Positifku
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-6 border-t border-spiral-border shrink-0">
+                    <h3 class="font-montserrat font-bold text-xl text-spiral-skyline mb-4">Album Stamp Bahagia</h3>
+                    <div id="stamps-gallery-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 6: Capture Moment -->
+        <section id="tab-photobox" class="hidden flex-1 overflow-y-auto p-6 md:p-8 flex flex-col h-full bg-spiral-bg/10 animate-fade-in">
+            <div class="max-w-5xl mx-auto w-full flex-1 flex flex-col gap-6">
+                <!-- Header -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 shrink-0">
+                    <div>
+                        <h2 class="font-montserrat font-bold text-2xl text-spiral-skyline" id="photobox-title-label">Capture Moment Self-Love</h2>
+                        <p class="text-sm text-slate-500">Abadikan senyum manismu menjadi strip film strip modern yang bisa dikustomisasi secara interaktif!</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="cancelPhotoboxEdit()" id="btn-cancel-photobox" class="hidden px-4 py-2 bg-red-100 hover:bg-red-200 text-red-700 rounded-xl font-medium text-sm transition">
+                            Batal Edit
+                        </button>
+                        <button onclick="resetPhotoboxCreator()" class="px-4 py-2 bg-spiral-paleBg hover:bg-spiral-border text-spiral-text rounded-xl font-medium text-sm transition">
+                            Reset Pembuat
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <!-- Kontrol Sektor Kiri -->
+                    <div class="lg:col-span-5 bg-spiral-card p-6 rounded-2xl border border-spiral-border shadow-sm space-y-4">
+                        <h3 class="font-montserrat font-bold text-sm text-spiral-skyline border-b border-spiral-border pb-2">1. Konfigurasi Capture Moment</h3>
+                        
+                        <!-- Pilihan Template Spot -->
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold text-slate-400 block uppercase">Pilih Jumlah Spot Foto:</label>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button id="btn-pb-spots-3" onclick="setPhotoboxSpots(3)" class="py-2 text-xs font-bold rounded-lg border-2 border-spiral-border text-slate-400 hover:border-spiral-main hover:text-spiral-main transition">
+                                    3 Spot Foto
+                                </button>
+                                <button id="btn-pb-spots-4" onclick="setPhotoboxSpots(4)" class="py-2 text-xs font-bold rounded-lg border-2 border-spiral-main bg-spiral-main text-white transition">
+                                    4 Spot Foto (Klasik)
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Opsi Ukuran / Rasio Aspek (1:1, 9:16, 16:9, 4:3) -->
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold text-slate-400 block uppercase">Rasio Aspek Strip (Instagram Ready):</label>
+                            <div class="grid grid-cols-4 gap-1.5">
+                                <button id="btn-ratio-1-1" onclick="setPhotoboxRatio('1:1')" class="py-1.5 text-[11px] font-bold rounded-lg border border-spiral-border text-slate-400 hover:border-spiral-main transition">
+                                    1:1 Square
+                                </button>
+                                <button id="btn-ratio-9-16" onclick="setPhotoboxRatio('9:16')" class="py-1.5 text-[11px] font-bold rounded-lg border border-spiral-border text-slate-400 hover:border-spiral-main transition">
+                                    9:16 Story
+                                </button>
+                                <button id="btn-ratio-16-9" onclick="setPhotoboxRatio('16:9')" class="py-1.5 text-[11px] font-bold rounded-lg border border-spiral-border text-slate-400 hover:border-spiral-main transition">
+                                    16:9 Land
+                                </button>
+                                <button id="btn-ratio-4-3" onclick="setPhotoboxRatio('4:3')" class="py-1.5 text-[11px] font-bold rounded-lg border border-spiral-border text-slate-400 hover:border-spiral-main transition">
+                                    4:3 Photo
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Panel Pilihan Spot Aktif yang Mau Diisi -->
+                        <div class="space-y-2 bg-spiral-bg p-3 rounded-xl border border-spiral-border">
+                            <label class="text-xs font-bold text-spiral-skyline block uppercase mb-1">Klik Spot yang Mau Diisi/Diedit:</label>
+                            <div class="grid grid-cols-4 gap-2" id="pb-spot-selectors-container"></div>
+                        </div>
+
+                        <!-- Pilihan Sumber Gambar -->
+                        <div class="grid grid-cols-2 gap-2 pt-1">
+                            <button id="btn-pb-src-file" onclick="setPhotoboxSource('file')" class="py-2 text-xs font-bold rounded-lg border-2 border-spiral-main bg-spiral-main text-white transition">
+                                <i class="fa-solid fa-file-arrow-up mr-1"></i> Unggah File
+                            </button>
+                            <button id="btn-pb-src-cam" onclick="setPhotoboxSource('camera')" class="py-2 text-xs font-bold rounded-lg border-2 border-spiral-border text-slate-400 hover:border-spiral-main hover:text-spiral-main transition">
+                                <i class="fa-solid fa-camera mr-1"></i> Gunakan Kamera
+                            </button>
+                        </div>
+
+                        <!-- Input File / Upload -->
+                        <div id="photobox-file-input-container" class="space-y-2">
+                            <label class="text-xs font-bold text-slate-400 block uppercase" id="pb-upload-label">Unggah Foto untuk Spot 1:</label>
+                            <input type="file" id="photobox-image-upload" accept="image/*" class="w-full text-xs text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-spiral-skyline/10 file:text-spiral-skyline hover:file:bg-spiral-skyline/20">
+                        </div>
+
+                        <!-- Live Camera -->
+                        <div id="photobox-camera-container" class="hidden space-y-2">
+                            <label class="text-xs font-bold text-slate-400 block uppercase">Kamera Live:</label>
+                            <div class="relative rounded-xl overflow-hidden bg-black aspect-video">
+                                <video id="photobox-camera-feed" autoplay playsinline class="w-full h-full object-cover"></video>
+                            </div>
+                            <button onclick="capturePhotoboxPhoto()" class="w-full py-2 bg-slate-800 hover:bg-spiral-main text-white text-xs font-bold rounded-lg transition">
+                                Ambil Foto Spot Aktif
+                            </button>
+                        </div>
+
+                        <!-- Kontrol Zoom & Posisi per Spot -->
+                        <div class="space-y-3 pt-2 border-t border-spiral-border">
+                            <h4 class="text-xs font-bold text-spiral-main uppercase">Atur Posisi Spot Terpilih</h4>
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold text-slate-400 mb-1">
+                                    <span>Skala Zoom Spot:</span>
+                                    <span id="photobox-zoom-val">100%</span>
+                                </div>
+                                <input type="range" id="photobox-zoom-slider" min="50" max="300" value="100" class="w-full accent-spiral-main h-1 bg-slate-200 rounded-lg cursor-pointer">
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Geser (X):</label>
+                                    <input type="range" id="photobox-x-slider" min="-150" max="150" value="0" class="w-full accent-spiral-main h-1 bg-slate-200 rounded-lg cursor-pointer">
+                                </div>
+                                <div>
+                                    <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Geser (Y):</label>
+                                    <input type="range" id="photobox-y-slider" min="-150" max="150" value="0" class="w-full accent-spiral-main h-1 bg-slate-200 rounded-lg cursor-pointer">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Custom Teks (Tentang "I'm angry but...") -->
+                        <div class="space-y-3 border-t border-spiral-border pt-3">
+                            <h4 class="text-xs font-bold text-spiral-skyline uppercase">Pernyataan Refleksi Diri</h4>
+                            
+                            <!-- Pilihan Teks Preset Harian -->
+                            <div>
+                                <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Pilih Teks Refleksi:</label>
+                                <select id="pb-text-preset-select" onchange="applyTextPreset()" class="w-full px-3 py-2 text-xs border border-spiral-border bg-spiral-bg text-spiral-text rounded-xl focus:outline-none focus:ring-1 focus:ring-spiral-main">
+                                    <option value="custom">-- Kustomisasi Tulisan Sendiri --</option>
+                                    <option value="1">I'm angry, but I still love myself</option>
+                                    <option value="2">I can angry, but tomorrow is mine</option>
+                                    <option value="3">Angry, but still beautiful and kind</option>
+                                    <option value="4">This anger is valid, but I will grow</option>
+                                    <option value="5">Breathe out, I choose peace over drama</option>
+                                </select>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Tulisan Atas:</label>
+                                    <input type="text" id="photobox-header-input" value="I CAN ANGRY" class="w-full px-2 py-1.5 text-xs border border-spiral-border bg-spiral-bg text-spiral-text rounded focus:outline-none focus:ring-1 focus:ring-spiral-main">
+                                </div>
+                                <div>
+                                    <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Tulisan Bawah:</label>
+                                    <input type="text" id="photobox-footer-input" value="I'm angry but still fine" class="w-full px-2 py-1.5 text-xs border border-spiral-border bg-spiral-bg text-spiral-text rounded focus:outline-none focus:ring-1 focus:ring-spiral-main">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Parameter Filter Gambar -->
+                        <div class="space-y-3 border-t border-spiral-border pt-3">
+                            <label class="text-xs font-bold text-slate-400 block uppercase">Pilih Filter Foto Diri:</label>
+                            <select id="photobox-filter-select" onchange="updatePhotoboxLivePreview()" class="w-full px-3 py-2 text-xs border border-spiral-border bg-spiral-bg text-spiral-text rounded-xl focus:outline-none focus:ring-1 focus:ring-spiral-main">
+                                <option value="none">Normal (Asli)</option>
+                                <option value="grayscale(100%)">Classic Black & White</option>
+                                <option value="sepia(60%)">Warm Retro Sepia</option>
+                                <option value="contrast(130%) brightness(105%)">High Contrast Pop</option>
+                            </select>
+                        </div>
+
+                        <!-- Pilihan Desain Warna Frame yang Banyak -->
+                        <div class="space-y-3 border-t border-spiral-border pt-3">
+                            <label class="text-xs font-bold text-slate-400 block uppercase">Pilih Warna Frame:</label>
+                            <div class="grid grid-cols-4 gap-1.5" id="pb-frame-colors-container"></div>
+                        </div>
+
+                        <button onclick="generateAndSavePhotobox()" id="btn-save-photobox" class="w-full py-3 bg-spiral-main hover:bg-spiral-light text-white text-xs font-bold rounded-xl transition shadow-md uppercase tracking-wider">
+                            Simpan ke Album Capture Moment
+                        </button>
+                    </div>
+
+                    <!-- Pratinjau Interaktif (Sesuai Rasio Aspek) -->
+                    <div class="lg:col-span-7 flex flex-col items-center justify-center p-6 bg-spiral-bg border border-spiral-border rounded-2xl min-h-[450px]">
+                        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Pratinjau Capture Moment Strip</h4>
+                        
+                        <!-- Area Pratinjau Fleksibel -->
+                        <div class="flex items-center justify-center w-full max-w-sm">
+                            <div class="film-strip transition-all duration-300 p-3 rounded-lg flex flex-col justify-between" id="photobox-live-frame-container" style="background-color: #ffffff; color: #4D6A75; width: 260px; aspect-ratio: 9/16;">
+                                <!-- Bagian Atas Frame -->
+                                <div class="text-center font-montserrat font-extrabold text-[10px] tracking-wider uppercase mb-2" id="photobox-live-header-text">
+                                    I CAN ANGRY
+                                </div>
+
+                                <!-- Wadah Spot Foto Dinamis -->
+                                <div class="flex flex-col gap-1.5 flex-1 justify-center" id="pb-live-spots-container"></div>
+
+                                <!-- Bagian Bawah Frame -->
+                                <div class="text-center font-montserrat font-bold text-[9px] uppercase mt-2 tracking-wider" id="photobox-live-footer-text">
+                                    I'm angry but still fine
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-6 border-t border-spiral-border shrink-0">
+                    <h3 class="font-montserrat font-bold text-xl text-spiral-skyline mb-4">Album Capture Moment</h3>
+                    <div id="photobox-gallery-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 7: Habits -->
+        <section id="tab-habits" class="hidden flex-1 overflow-y-auto p-6 md:p-8 flex flex-col h-full bg-spiral-bg/20">
+            <div class="max-w-4xl mx-auto w-full space-y-8">
+                <!-- Banner -->
+                <div class="bg-gradient-to-r from-spiral-skyline to-spiral-main p-6 md:p-8 rounded-3xl text-white shadow-md flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
+                    <div class="space-y-2 relative z-10 text-center md:text-left">
+                        <span class="bg-white/20 text-white font-bold text-xs px-3 py-1 rounded-full uppercase tracking-wider">Daily Wellness Tracker</span>
+                        <h3 class="font-montserrat font-extrabold text-2xl md:text-3xl">Mind & Body Habits</h3>
+                        <p class="text-sm text-white/90 max-w-md">Lakukan kebiasaan positif mikro setiap hari. Membentuk tubuh sehat dan jiwa tenang agar kemarahan mudah dicegah.</p>
+                    </div>
+                    <!-- Streak Display -->
+                    <div class="bg-white text-spiral-main font-bold px-6 py-3 rounded-2xl text-center shadow shadow-slate-100 cursor-default shrink-0 flex items-center gap-2">
+                        <span>Streak Harian:</span>
+                        <span id="habit-streak-count" class="text-lg">0</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                    <!-- Progress Card -->
+                    <div class="md:col-span-4 bg-spiral-card p-6 rounded-2xl border border-spiral-border shadow-sm flex flex-col justify-center items-center text-center space-y-4 h-full min-h-[220px]">
+                        <h4 class="font-bold text-spiral-skyline text-sm uppercase tracking-wider">Progress Hari Ini</h4>
+                        
+                        <!-- Circular Progress Visual -->
+                        <div class="relative w-28 h-28 flex items-center justify-center">
+                            <svg class="w-full h-full transform -rotate-90">
+                                <circle cx="56" cy="56" r="48" stroke="rgba(var(--spiral-paleBg), 0.3)" stroke-width="10" fill="transparent" />
+                                <circle id="habit-progress-circle" cx="56" cy="56" r="48" stroke="#4E8577" stroke-width="10" fill="transparent" 
+                                    stroke-dasharray="301.6" stroke-dashoffset="301.6" class="transition-all duration-500 ease-out" />
+                            </svg>
+                            <span id="habit-progress-percent" class="absolute font-montserrat font-extrabold text-xl text-spiral-skyline">0%</span>
+                        </div>
+                        
+                        <p id="habit-progress-summary" class="text-xs font-semibold text-slate-400">0 dari 8 Kebiasaan Selesai</p>
+                    </div>
+
+                    <!-- Task List Selector -->
+                    <div class="md:col-span-8 bg-spiral-card p-6 rounded-2xl border border-spiral-border shadow-sm space-y-4">
+                        <div class="flex items-center justify-between pb-2 border-b border-spiral-border">
+                            <h4 class="font-montserrat font-bold text-sm text-spiral-skyline">Daftar Kebiasaan Baik</h4>
+                            <button onclick="resetHabitsProgress()" class="text-xs text-red-500 hover:text-red-700 font-bold flex items-center gap-1">
+                                <i class="fa-solid fa-arrows-rotate"></i> Reset Progress
+                            </button>
+                        </div>
+
+                        <!-- Habit Items wrapper -->
+                        <div id="habits-list-container" class="space-y-3"></div>
+
+                        <!-- Input custom habit -->
+                        <div class="pt-4 border-t border-spiral-border flex items-center gap-2">
+                            <input type="text" id="custom-habit-input" placeholder="Buat kebiasaan kustom sendiri..." class="flex-1 px-4 py-2 text-xs border border-spiral-border bg-spiral-bg text-spiral-text rounded-xl focus:outline-none focus:ring-1 focus:ring-spiral-main">
+                            <button onclick="addCustomHabit()" class="px-4 py-2 bg-spiral-main hover:bg-spiral-skyline text-white text-xs font-bold rounded-xl transition">
+                                Tambah
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Habits Recap Section -->
+                <div class="bg-spiral-card p-6 rounded-2xl border border-spiral-border shadow-sm space-y-6">
+                    <div class="flex items-center justify-between pb-2 border-b border-spiral-border">
+                        <h4 class="font-montserrat font-bold text-sm text-spiral-skyline">Recap Progress Mingguan</h4>
+                        <button onclick="clearHabitsHistory()" class="text-xs text-slate-400 hover:text-red-500 font-bold">
+                            Hapus Riwayat
+                        </button>
+                    </div>
+                    
+                    <!-- Weekly mini bars -->
+                    <div id="habits-recap-container" class="grid grid-cols-7 gap-4 text-center"></div>
+                </div>
+
+                <!-- Motivation Section -->
+                <div class="bg-spiral-paleBg p-6 rounded-2xl border border-spiral-skyline/10 space-y-3">
+                    <h4 class="font-montserrat font-bold text-spiral-skyline text-sm flex items-center gap-2">Tips Konsistensi</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Membaca buku, berolahraga ringan, dan meditasi napas adalah pilar utama menyeimbangkan hormon endorfin. Mandi dua kali sehari dengan air bersih juga menenangkan simfoni sistem sarafmu secara langsung. Mari bangun pola hidup tenang setiap hari!
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 8: About Me -->
+        <section id="tab-about" class="hidden flex-1 overflow-y-auto p-6 md:p-12 flex flex-col justify-center items-center bg-spiral-bg">
+            <div class="max-w-4xl w-full grid grid-cols-1 lg:grid-cols-12 gap-8 my-auto animate-fade-in">
+                
+                <!-- Surat Hangat -->
+                <div class="lg:col-span-7 bg-spiral-card p-6 md:p-8 rounded-3xl border border-spiral-border shadow-sm space-y-6 relative overflow-hidden">
+                    <div class="absolute -right-16 -top-16 w-48 h-48 rounded-full bg-spiral-skyline/10 opacity-60"></div>
+                    
+                    <div class="relative z-10 space-y-4">
+                        <span class="px-3 py-1 bg-spiral-skyline/10 text-spiral-skyline font-bold text-xs rounded-full uppercase tracking-wider">Surat Hangat dari Pemilik</span>
+                        <h3 class="font-montserrat font-extrabold text-2xl text-spiral-skyline leading-tight">Kenapa Saya Membuat Halaman Ini?</h3>
+                        
+                        <div class="space-y-4 text-slate-500 text-sm leading-relaxed text-justify">
+                            <p>
+                                "Aku mendesain halaman web ini karena aku sendiri juga tipe orang yang suka marah. Aku menyadari betapa buruknya jika amarah itu diluapkan secara impulsif langsung kepada orang-orang di dunia nyata. Hal itu sering kali merusak relasi berharga kita."
+                            </p>
+                            <p class="font-medium text-slate-500 bg-spiral-softGreen p-4 rounded-xl border-l-4 border-spiral-main">
+                                "Aku yakin, barangkali banyak dari kalian di luar sana yang mempunyai pengalaman yang sama denganku. Menghadapi badai emosi yang hebat memang tidak mudah, dan kamu tidak perlu melaluinya sendirian. Lewat web ini, yuk kita keluar bareng-bareng dari emosi negatif dengan cara yang sehat!"
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Biodata Kustom Interaktif -->
+                <div class="lg:col-span-5 bg-spiral-card text-spiral-text p-6 md:p-8 rounded-3xl border border-spiral-border shadow-sm flex flex-col justify-between space-y-6 relative">
+                    
+                    <div id="biodata-view-mode" class="space-y-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-spiral-skyline to-spiral-main flex items-center justify-center shadow-md text-white font-montserrat font-extrabold text-2xl" id="avatar-letters">
+                                FQ
+                            </div>
+                            <div>
+                                <h3 class="font-montserrat font-extrabold text-lg text-spiral-skyline" id="view-nama">Fariha Qonita Salma</h3>
+                                <p class="text-xs text-spiral-main font-bold" id="view-kelas">Pelajar Kelas XI / Inovator Muda</p>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-spiral-border pt-4 space-y-3 text-xs">
+                            <div>
+                                <span class="text-spiral-skyline font-bold uppercase tracking-wider block text-[10px] mb-1">Dikenal sebagai:</span>
+                                <p class="text-slate-500 leading-relaxed" id="view-dikenal-sebagai">Seseorang yang mampu menyalurkan badai kemarahan menjadi kreasi yang bernilai guna.</p>
+                            </div>
+                            <div>
+                                <span class="text-spiral-skyline font-bold uppercase tracking-wider block text-[10px] mb-1">Ingin dikenal sebagai:</span>
+                                <p class="text-slate-500 leading-relaxed" id="view-ingin-dikenal">Inovator yang menciptakan teknologi berempati tinggi untuk kesejahteraan emosional digital.</p>
+                            </div>
+                            <div>
+                                <span class="text-spiral-skyline font-bold uppercase tracking-wider block text-[10px] mb-1">Mimpi & Harapan ke Depan:</span>
+                                <p class="text-slate-500 leading-relaxed" id="view-masa-depan">Mempelajari rekayasa perangkat lunak untuk melahirkan wadah katarsis digital yang membimbing kesehatan mental global.</p>
+                            </div>
+                        </div>
+
+                        <button onclick="toggleBiodataEdit(true)" class="w-full py-2 bg-spiral-main hover:bg-spiral-light text-white text-xs font-bold rounded-xl transition flex items-center justify-center gap-2 shadow-sm">
+                            <i class="fa-solid fa-user-pen"></i> Sunting Biodataku
+                        </button>
+                    </div>
+
+                    <div id="biodata-edit-mode" class="hidden space-y-4">
+                        <h3 class="font-montserrat font-bold text-sm text-spiral-skyline border-b border-spiral-border pb-2">Perbarui Profil Pemilik</h3>
+                        
+                        <div class="space-y-3 text-xs text-spiral-text">
+                            <div class="space-y-1">
+                                <label class="text-spiral-skyline font-bold text-[10px] uppercase">Nama Lengkap:</label>
+                                <input type="text" id="edit-nama" class="w-full px-3 py-2 bg-spiral-bg border border-spiral-border text-spiral-text rounded-lg text-xs focus:ring-1 focus:ring-spiral-main focus:outline-none">
+                            </div>
+                            <div class="space-y-1">
+                                <label class="text-spiral-skyline font-bold text-[10px] uppercase">Alamat Email:</label>
+                                <input type="text" id="edit-email" class="w-full px-3 py-2 bg-spiral-bg border border-spiral-border text-spiral-text rounded-lg text-xs focus:ring-1 focus:ring-spiral-main focus:outline-none">
+                            </div>
+                            <div class="space-y-1">
+                                <label class="text-spiral-skyline font-bold text-[10px] uppercase">Kelas / Status Saat Ini:</label>
+                                <input type="text" id="edit-kelas" class="w-full px-3 py-2 bg-spiral-bg border border-spiral-border text-spiral-text rounded-lg text-xs focus:ring-1 focus:ring-spiral-main focus:outline-none">
+                            </div>
+                            <div class="space-y-1">
+                                <label class="text-spiral-skyline font-bold text-[10px] uppercase">Dikenal Sebagai:</label>
+                                <input type="text" id="edit-dikenal-sebagai" class="w-full px-3 py-2 bg-spiral-bg border border-spiral-border text-spiral-text rounded-lg text-xs focus:ring-1 focus:ring-spiral-main focus:outline-none">
+                            </div>
+                            <div class="space-y-1">
+                                <label class="text-spiral-skyline font-bold text-[10px] uppercase">Ingin Dikenal Sebagai:</label>
+                                <input type="text" id="edit-ingin-dikenal" class="w-full px-3 py-2 bg-spiral-bg border border-spiral-border text-spiral-text rounded-lg text-xs focus:ring-1 focus:ring-spiral-main focus:outline-none">
+                            </div>
+                            <div class="space-y-1">
+                                <label class="text-spiral-skyline font-bold text-[10px] uppercase">Masa Depan & Mimpi:</label>
+                                <textarea id="edit-masa-depan" rows="2" class="w-full px-3 py-2 bg-spiral-bg border border-spiral-border text-spiral-text rounded-lg text-xs focus:ring-1 focus:ring-spiral-main focus:outline-none resize-none"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-2 pt-2">
+                            <button onclick="toggleBiodataEdit(false)" class="flex-1 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold rounded-xl transition">Batal</button>
+                            <button onclick="saveBiodata()" class="flex-1 py-2 bg-spiral-main hover:bg-spiral-light text-white text-xs font-bold rounded-xl transition">Simpan Perubahan</button>
+                        </div>
+                    </div>
+
+                    <div class="text-[10px] text-slate-400 flex items-center justify-between border-t border-spiral-border pt-3">
+                        <span id="view-footer-email">farihaqonita05@gmail.com</span>
+                        <span>Dibuat dengan tulus</span>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- SLIDING THEME CONTROL DRAWER -->
+    <div id="visual-customizer-drawer" class="fixed top-0 right-0 h-full w-80 bg-spiral-card border-l border-spiral-border shadow-2xl transform translate-x-full transition-transform duration-300 z-50 p-6 space-y-6">
+        <div class="flex justify-between items-center border-b border-spiral-border pb-3">
+            <h3 class="font-montserrat font-bold text-base text-spiral-skyline">Pengaturan Visual</h3>
+            <button onclick="toggleVisualCustomizer()" class="text-slate-400 hover:text-red-500 p-1">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+
+        <!-- Toggle Mode Gelap / Terang -->
+        <div class="space-y-2">
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Mode Tampilan</span>
+            <div class="grid grid-cols-2 gap-2">
+                <button onclick="setThemeMode('light')" id="btn-theme-light" class="py-2.5 rounded-xl border-2 border-spiral-main bg-spiral-main text-white font-bold text-xs flex items-center justify-center gap-2">
+                    <i class="fa-regular fa-sun"></i> Terang
+                </button>
+                <button onclick="setThemeMode('dark')" id="btn-theme-dark" class="py-2.5 rounded-xl border-2 border-spiral-border text-slate-500 hover:border-spiral-main font-bold text-xs flex items-center justify-center gap-2">
+                    <i class="fa-regular fa-moon"></i> Gelap
+                </button>
+            </div>
+        </div>
+
+        <!-- Preset Palet Warna -->
+        <div class="space-y-3">
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Preset Palet</span>
+            <div class="space-y-2">
+                <button onclick="applyPresetPalette('hawaii')" class="w-full p-2.5 rounded-xl border border-spiral-border hover:border-spiral-main text-left flex items-center justify-between transition text-xs">
+                    <span class="font-bold text-spiral-text">Hawaii Classic</span>
+                    <div class="flex gap-1">
+                        <span class="w-3.5 h-3.5 rounded-full bg-[#4D6A75]"></span>
+                        <span class="w-3.5 h-3.5 rounded-full bg-[#4E8577]"></span>
+                        <span class="w-3.5 h-3.5 rounded-full bg-[#56612E]"></span>
+                    </div>
+                </button>
+                <button onclick="applyPresetPalette('lavender')" class="w-full p-2.5 rounded-xl border border-spiral-border hover:border-spiral-main text-left flex items-center justify-between transition text-xs">
+                    <span class="font-bold text-spiral-text">Lavender Calm</span>
+                    <div class="flex gap-1">
+                        <span class="w-3.5 h-3.5 rounded-full bg-[#5E548E]"></span>
+                        <span class="w-3.5 h-3.5 rounded-full bg-[#9F86C0]"></span>
+                        <span class="w-3.5 h-3.5 rounded-full bg-[#BE90D4]"></span>
+                    </div>
+                </button>
+                <button onclick="applyPresetPalette('forest')" class="w-full p-2.5 rounded-xl border border-spiral-border hover:border-spiral-main text-left flex items-center justify-between transition text-xs">
+                    <span class="font-bold text-spiral-text">Deep Forest</span>
+                    <div class="flex gap-1">
+                        <span class="w-3.5 h-3.5 rounded-full bg-[#1A3A3A]"></span>
+                        <span class="w-3.5 h-3.5 rounded-full bg-[#2D5A27]"></span>
+                        <span class="w-3.5 h-3.5 rounded-full bg-[#708238]"></span>
+                    </div>
+                </button>
+                <button onclick="applyPresetPalette('softsand')" class="w-full p-2.5 rounded-xl border border-spiral-border hover:border-spiral-main text-left flex items-center justify-between transition text-xs">
+                    <span class="font-bold text-spiral-text">Terracotta Dunes</span>
+                    <div class="flex gap-1">
+                        <span class="w-3.5 h-3.5 rounded-full bg-[#B85A38]"></span>
+                        <span class="w-3.5 h-3.5 rounded-full bg-[#E07A5F]"></span>
+                        <span class="w-3.5 h-3.5 rounded-full bg-[#F4F1DE]"></span>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Custom Color Pickers -->
+        <div class="space-y-3 border-t border-spiral-border pt-4">
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Custom Warna Sendiri</span>
+            <div class="space-y-3">
+                <div class="flex items-center justify-between text-xs">
+                    <label for="color-picker-skyline" class="font-medium text-slate-500">Skyline (Muted Accent):</label>
+                    <input type="color" id="color-picker-skyline" oninput="updateCustomColor('skyline', this.value)" class="w-8 h-8 rounded cursor-pointer border border-slate-300">
+                </div>
+                <div class="flex items-center justify-between text-xs">
+                    <label for="color-picker-main" class="font-medium text-slate-500">Deep Ocean (Main Theme):</label>
+                    <input type="color" id="color-picker-main" oninput="updateCustomColor('main', this.value)" class="w-8 h-8 rounded cursor-pointer border border-slate-300">
+                </div>
+                <div class="flex items-center justify-between text-xs">
+                    <label for="color-picker-greenery" class="font-medium text-slate-500">Greenery (Nature Accent):</label>
+                    <input type="color" id="color-picker-greenery" oninput="updateCustomColor('greenery', this.value)" class="w-8 h-8 rounded cursor-pointer border border-slate-300">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Obrolan Baru -->
+    <div id="new-chat-modal" class="hidden fixed inset-0 bg-slate-900/40 flex items-center justify-center p-4 z-50">
+        <div class="bg-spiral-card rounded-2xl border border-spiral-border shadow-2xl p-6 max-w-sm w-full space-y-4">
+            <h3 class="font-montserrat font-bold text-lg text-spiral-skyline">Buat Ruang Obrolan Simulasi</h3>
+            <div class="space-y-1">
+                <label for="new-target-name" class="text-[10px] font-bold text-slate-400 uppercase">Target Emosimu:</label>
+                <input type="text" id="new-target-name" placeholder="Misal: Mantan, Rekan Kerja, Atasan, Diriku..." class="w-full px-4 py-2.5 rounded-xl border border-spiral-border bg-spiral-bg text-spiral-text focus:outline-none focus:ring-2 focus:ring-spiral-light">
+            </div>
+            <div class="flex gap-2 justify-end pt-2">
+                <button onclick="closeNewChatModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold rounded-xl transition">Batal</button>
+                <button onclick="createNewChatRoom()" class="px-4 py-2 bg-spiral-main hover:bg-spiral-light text-white text-xs font-bold rounded-xl transition">Buka Obrolan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Kustom -->
+    <div id="toast-notification" class="fixed top-4 right-4 bg-spiral-skyline text-white px-4 py-3 rounded-xl shadow-2xl z-50 transform translate-y-[-100px] opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-2">
+        <i class="fa-solid fa-circle-check text-white" id="toast-icon"></i>
+        <span class="text-xs font-bold" id="toast-text">Berhasil disimpan.</span>
+    </div>
+
+    <!-- Kanvas Render Tersembunyi untuk Membuat Desain Stamp Bergelombang Sejati -->
+    <canvas id="stamp-rendering-canvas" class="hidden" width="300" height="380"></canvas>
+
+    <!-- Kanvas Render Tersembunyi untuk Capture Moment Multi-Spot & Multi-Ratio -->
+    <canvas id="photobox-rendering-canvas" class="hidden"></canvas>
+
+    <!-- SCRIPT UTAMA WEBSITE -->
+    <script>
+        // State Awal Program (Cerah, Multi-Ratio, Dark Mode & Custom Colors)
+        let state = {
+            activeTab: 'welcome',
+            activeChatId: 'chat-default',
+            chats: [
+                {
+                    id: 'chat-default',
+                    targetName: 'Seseorang yang Menyebalkan',
+                    messages: [{ sender: 'system', text: 'Simulasi chat rahasia aktif. Kamu bisa mengetikkan apa saja seolah-olah ditujukan kepada mereka.' }]
+                }
+            ],
+            drawings: [],
+            journals: [],
+            stamps: [],
+            photoboxes: [],
+            ownerProfile: {
+                nama: "Fariha Qonita Salma",
+                email: "farihaqonita05@gmail.com",
+                kelas: "Pelajar Kelas XI / Inovator Muda",
+                dikenalSebagai: "Seseorang yang mampu menyalurkan badai kemarahan menjadi kreasi yang bernilai guna.",
+                inginDikenal: "Inovator yang menciptakan teknologi berempati tinggi untuk kesejahteraan emosional digital.",
+                masaDepan: "Mempelajari rekayasa perangkat lunak untuk melahirkan wadah katarsis digital yang membimbing kesehatan mental global."
+            },
+            editingDrawingId: null,
+            editingJournalId: null,
+            editingStampId: null,
+            editingPhotoboxId: null,
+            
+            // Konfigurasi Capture Moment Multi-Spot & Multi-Ratio
+            photoboxConfig: {
+                spotsCount: 4,      // 3 atau 4 spots
+                aspectRatio: '9:16', // '1:1', '9:16', '16:9', '4:3'
+                activeSpotIndex: 0,
+                spots: [
+                    { imgSrc: '', zoom: 100, x: 0, y: 0 },
+                    { imgSrc: '', zoom: 100, x: 0, y: 0 },
+                    { imgSrc: '', zoom: 100, x: 0, y: 0 },
+                    { imgSrc: '', zoom: 100, x: 0, y: 0 }
+                ],
+                headerText: "I CAN ANGRY",
+                footerText: "I'm angry but still fine",
+                bgColor: "#FFFFFF",
+                textColor: "#4D6A75",
+                filter: "none"
+            },
+
+            // Pelacak Kebiasaan Harian (Daily Habits Tracker)
+            habits: [
+                { id: 'h1', text: 'Baca buku minimal 10 menit', completed: false, isPreset: true },
+                { id: 'h2', text: 'Tarik napas dalam & rileks (Take a breath)', completed: false, isPreset: true },
+                { id: 'h3', text: 'Mandi bersih dua kali sehari', completed: false, isPreset: true },
+                { id: 'h4', text: 'Olahraga ringan atau stretching', completed: false, isPreset: true },
+                { id: 'h5', text: 'Minum air putih minimal 2 Liter', completed: false, isPreset: true },
+                { id: 'h6', text: 'Tidur cukup 7 - 8 jam semalam', completed: false, isPreset: true },
+                { id: 'h7', text: 'Menulis jurnal atau bersyukur', completed: false, isPreset: true },
+                { id: 'h8', text: 'Tersenyum ramah di depan cermin', completed: false, isPreset: true }
+            ],
+            habitsHistory: [], // Rekam jejak harian: [{ dateString, dayLabel, percent }]
+            habitStreak: 0,
+            lastHabitDate: '',
+
+            // State Penambahan Fitur Tema
+            visualConfig: {
+                mode: 'light', // 'light' atau 'dark'
+                skyline: '#4D6A75',
+                main: '#4E8577',
+                greenery: '#56612E',
+                preset: 'hawaii'
+            }
+        };
+
+        const PRESET_PALETTES = {
+            hawaii: { skyline: '#4D6A75', main: '#4E8577', greenery: '#56612E' },
+            lavender: { skyline: '#5E548E', main: '#9F86C0', greenery: '#BE90D4' },
+            forest: { skyline: '#1A3A3A', main: '#2D5A27', greenery: '#708238' },
+            softsand: { skyline: '#B85A38', main: '#E07A5F', greenery: '#F4F1DE' }
+        };
+
+        const FRAME_COLORS_PRESET = [
+            { name: "White", bg: "#FFFFFF", text: "#4D6A75" },
+            { name: "Deep Ocean", bg: "#4E8577", text: "#FFFFFF" },
+            { name: "Skyline", bg: "#4D6A75", text: "#FFFFFF" },
+            { name: "Greenery", bg: "#56612E", text: "#FFFFFF" },
+            { name: "Soft Mint", bg: "#E3ECE9", text: "#4E8577" },
+            { name: "Sweet Rose", bg: "#FCD5CE", text: "#9A5B53" },
+            { name: "Butter Yellow", bg: "#FAE19C", text: "#6D500C" },
+            { name: "Lavender", bg: "#E8E0F5", text: "#5D4E75" },
+            { name: "Terracotta", bg: "#F28482", text: "#FFFFFF" },
+            { name: "Ice Blue", bg: "#D8E2DC", text: "#4D6A75" }
+        ];
+
+        // Bank data pertanyaan kustom (2.160 kombinasi pertanyaan refleksi)
+        const PERTANYAAN_AWALAN = [
+            "Bagaimana perasaanmu setelah kejadian",
+            "Apa yang membuatmu paling terpukul dari perlakuan",
+            "Adakah bagian dari dirimu yang merasa bersalah atas",
+            "Seandainya kamu bisa memutar balik waktu saat terjadi",
+            "Mengapa tanggapanmu menjadi sangat emosional ketika",
+            "Apa ketakutan terbesar yang muncul dalam pikiranmu mengenai",
+            "Bagaimana caramu menyikapi ketidakadilan dalam situasi",
+            "Siapakah orang pertama yang terinstal di pikiranmu saat",
+            "Hal positif terkecil apa yang bisa kamu ambil dari",
+            "Mengapa rasanya begitu sulit untuk memaafkan kejadian",
+            "Seberapa jauh kemarahanmu mengaburkan pandanganmu tentang",
+            "Bagaimana caramu menyembuhkan luka batin akibat",
+            "Apa pelajaran hidup yang ingin kamu petik dari",
+            "Bagaimana caramu menjaga jarak emosional agar tidak terluka oleh",
+            "Langkah konkret apa yang ingin kamu lakukan besok untuk menyelesaikan"
+        ];
+
+        const PERTANYAAN_SUBJEK = [
+            " pertengkaran hebat hari ini",
+            " sikap dingin dari orang terdekatmu",
+            " penolakan atau kritik pedas yang kamu terima",
+            " beban ekspektasi tinggi yang ditaruh padamu",
+            " perkataan tidak menyenangkan yang terus terngiang",
+            " hilangnya kendali atas rencana masa depanmu",
+            " rasa lelah fisik dan mental yang menumpuk",
+            " kegagalan mencapai target kecil hari ini",
+            " rasa terabaikan di lingkungan pertemananmu",
+            " kesalahpahaman yang tidak sempat diluruskan",
+            " kenyataan pahit yang harus kamu hadapi",
+            " batas kesabaranmu yang terus-menerus diuji"
+        ];
+
+        const PERTANYAAN_AKHIRAN = [
+            ", dan bagaimana hal tersebut membentuk kedewasaan batinmu?",
+            ", serta apa cara terbaik untuk melepas beban itu sekarang?",
+            ", dan bagaimana kamu bisa belajar mencintai dirimu di tengah badai ini?",
+            ", agar pikiranmu bisa kembali tenang sebelum tidur malam ini?",
+            ", demi menjaga kesehatan mentalmu dalam jangka panjang?",
+            ", dan apa nasihat bijak dari dirimu di masa depan untuk situasi ini?",
+            ", agar kamu tidak terus-menerus menyalahkan keadaan sekitar?",
+            ", sehingga kamu bisa tersenyum kembali esok pagi dengan lega?",
+            ", dan siapa sosok yang paling ingin kamu mintai dukungan saat ini?",
+            ", sebagai bukti bahwa kamu adalah pribadi yang tangguh?",
+            ", dan bagaimana cara menyalurkan energi negatif itu menjadi karya indah?",
+            ", agar hatimu tidak dipenuhi dendam yang merusak?"
+        ];
+
+        window.addEventListener('load', () => {
+            const savedState = localStorage.getItem('i_can_angry_state_v8');
+            if (savedState) {
+                try { 
+                    const parsed = JSON.parse(savedState);
+                    if (parsed.chats) state.chats = parsed.chats;
+                    if (parsed.drawings) state.drawings = parsed.drawings;
+                    if (parsed.journals) state.journals = parsed.journals;
+                    if (parsed.stamps) state.stamps = parsed.stamps;
+                    if (parsed.photoboxes) state.photoboxes = parsed.photoboxes;
+                    if (parsed.ownerProfile) state.ownerProfile = { ...state.ownerProfile, ...parsed.ownerProfile };
+                    if (parsed.activeTab) state.activeTab = parsed.activeTab;
+                    if (parsed.activeChatId) state.activeChatId = parsed.activeChatId;
+                    if (parsed.photoboxConfig) state.photoboxConfig = { ...state.photoboxConfig, ...parsed.photoboxConfig };
+                    if (parsed.habits) state.habits = parsed.habits;
+                    if (parsed.habitsHistory) state.habitsHistory = parsed.habitsHistory;
+                    if (parsed.habitStreak !== undefined) state.habitStreak = parsed.habitStreak;
+                    if (parsed.lastHabitDate) state.lastHabitDate = parsed.lastHabitDate;
+                    if (parsed.visualConfig) state.visualConfig = { ...state.visualConfig, ...parsed.visualConfig };
+                } catch(e) {
+                    console.error("Local storage recovery issue", e);
+                }
+            }
+            
+            checkDailyHabitReset();
+            applyVisualThemeSettings(); // Mengaplikasikan Mode & Warna custom yang tersimpan
+
+            initChatList();
+            initWhiteboard();
+            initStampCreator();
+            initPhotoboxCreator();
+            initHabitsTracker();
+            generateRandomQuestion();
+            renderGallery();
+            renderPastJournals();
+            renderStampsGallery();
+            renderPhotoboxGallery();
+            renderBiodata();
+            renderFrameColorsSelector();
+            switchTab(state.activeTab);
+        });
+
+        function saveStateToLocalStorage() {
+            localStorage.setItem('i_can_angry_state_v8', JSON.stringify(state));
+        }
+
+        // ==========================================
+        // FITUR BARU: DARK MODE & WEB COLOR CUSTOMIZER
+        // ==========================================
+        function toggleVisualCustomizer() {
+            const drawer = document.getElementById('visual-customizer-drawer');
+            drawer.classList.toggle('translate-x-full');
+        }
+
+        function setThemeMode(mode) {
+            state.visualConfig.mode = mode;
+            saveStateToLocalStorage();
+            applyVisualThemeSettings();
+        }
+
+        function applyPresetPalette(presetKey) {
+            const palette = PRESET_PALETTES[presetKey];
+            if (palette) {
+                state.visualConfig.preset = presetKey;
+                state.visualConfig.skyline = palette.skyline;
+                state.visualConfig.main = palette.main;
+                state.visualConfig.greenery = palette.greenery;
+                saveStateToLocalStorage();
+                applyVisualThemeSettings();
+            }
+        }
+
+        function updateCustomColor(key, value) {
+            state.visualConfig.preset = 'custom';
+            state.visualConfig[key] = value;
+            saveStateToLocalStorage();
+            applyVisualThemeSettings();
+        }
+
+        function applyVisualThemeSettings() {
+            const config = state.visualConfig;
+            
+            // 1. Terapkan Mode Gelap / Terang ke Body
+            if (config.mode === 'dark') {
+                document.body.classList.add('dark');
+                document.getElementById('btn-theme-dark').className = "py-2.5 rounded-xl border-2 border-spiral-main bg-spiral-main text-white font-bold text-xs flex items-center justify-center gap-2";
+                document.getElementById('btn-theme-light').className = "py-2.5 rounded-xl border-2 border-spiral-border text-slate-500 hover:border-spiral-main font-bold text-xs flex items-center justify-center gap-2";
+            } else {
+                document.body.classList.remove('dark');
+                document.getElementById('btn-theme-light').className = "py-2.5 rounded-xl border-2 border-spiral-main bg-spiral-main text-white font-bold text-xs flex items-center justify-center gap-2";
+                document.getElementById('btn-theme-dark').className = "py-2.5 rounded-xl border-2 border-spiral-border text-slate-500 hover:border-spiral-main font-bold text-xs flex items-center justify-center gap-2";
+            }
+
+            // 2. Setel custom properties untuk warna kustom
+            document.documentElement.style.setProperty('--spiral-skyline', config.skyline);
+            document.documentElement.style.setProperty('--spiral-main', config.main);
+            document.documentElement.style.setProperty('--spiral-greenery', config.greenery);
+
+            // Perbarui warna kursor kuas agar mengikuti warna utama baru secara elegan
+            if (typeof brushColor !== 'undefined') {
+                brushColor = config.main;
+            }
+
+            // Sinkronkan input picker dengan nilai saat ini
+            document.getElementById('color-picker-skyline').value = config.skyline;
+            document.getElementById('color-picker-main').value = config.main;
+            document.getElementById('color-picker-greenery').value = config.greenery;
+        }
+
+        // Fungsi Toast Notification Elegan
+        function triggerToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const toastText = document.getElementById('toast-text');
+            toastText.innerText = message;
+            
+            toast.classList.remove('translate-y-[-100px]', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-[-100px]', 'opacity-0');
+            }, 3000);
+        }
+
+        // Pengatur Alih Tab Navigasi
+        function switchTab(tabId) {
+            stopCamera();
+            stopPhotoboxCamera();
+
+            document.querySelectorAll('main > section').forEach(section => {
+                section.classList.add('hidden');
+                section.classList.remove('flex');
+            });
+
+            if (tabId.startsWith('chat-')) {
+                document.getElementById('tab-chat').classList.remove('hidden');
+                document.getElementById('tab-chat').classList.add('flex');
+                const chatId = tabId.replace('chat-', '');
+                state.activeChatId = chatId;
+                loadChatMessageRoom(chatId);
+            } else {
+                const targetSec = document.getElementById(`tab-${tabId}`);
+                if (targetSec) {
+                    targetSec.classList.remove('hidden');
+                    if (tabId === 'welcome' || tabId === 'about') targetSec.classList.add('flex');
+                }
+            }
+
+            document.querySelectorAll('aside button').forEach(btn => {
+                btn.classList.remove('bg-spiral-paleBg', 'text-spiral-skyline', 'font-semibold');
+                btn.classList.add('text-slate-500', 'hover:bg-spiral-paleBg/50', 'hover:text-spiral-skyline');
+            });
+
+            const sidebarNavId = (tabId.startsWith('chat-')) ? 'nav-chat' : `nav-${tabId}`;
+            const activeNavBtn = document.getElementById(sidebarNavId);
+            if (activeNavBtn) {
+                activeNavBtn.classList.remove('text-slate-500', 'hover:bg-spiral-paleBg/50', 'hover:text-spiral-skyline');
+                activeNavBtn.classList.add('bg-spiral-paleBg', 'text-spiral-skyline', 'font-semibold', 'shadow-sm');
+            }
+
+            state.activeTab = tabId;
+            saveStateToLocalStorage();
+
+            if (tabId === 'whiteboard') {
+                setTimeout(resizeCanvasToFit, 150);
+            } else if (tabId === 'photobox') {
+                renderPhotoboxSpotsUI();
+            } else if (tabId === 'habits') {
+                renderHabitsList();
+                renderHabitsRecap();
+            }
+        }
+
+        // ==========================================
+        // SIMULASI CHAT ROOMS CONTROLLER
+        // ==========================================
+        function initChatList() {
+            const container = document.getElementById('chat-list-container');
+            container.innerHTML = '';
+            state.chats.forEach(chat => {
+                const button = document.createElement('div');
+                button.className = "group w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium transition cursor-pointer hover:bg-slate-100 dark:hover:bg-spiral-paleBg " + (state.activeChatId === chat.id ? 'bg-spiral-paleBg text-spiral-skyline font-bold' : 'text-slate-500 hover:text-spiral-skyline');
+                button.setAttribute('onclick', `switchTab('chat-${chat.id}')`);
+                button.id = `chat-tab-${chat.id}`;
+                button.innerHTML = `
+                    <div class="flex items-center gap-2 truncate">
+                        <i class="fa-solid fa-face-rolling-eyes text-xs text-spiral-main"></i>
+                        <span class="truncate pr-1">${chat.targetName}</span>
+                    </div>
+                    ${chat.id !== 'chat-default' ? `<button onclick="event.stopPropagation(); deleteChatRoom('${chat.id}')" class="text-slate-400 hover:text-red-500 p-1 opacity-0 group-hover:opacity-100 transition"><i class="fa-solid fa-xmark text-[11px]"></i></button>` : ''}
+                `;
+                container.appendChild(button);
+            });
+        }
+
+        function openNewChatModal() { document.getElementById('new-chat-modal').classList.remove('hidden'); }
+        function closeNewChatModal() { document.getElementById('new-chat-modal').classList.add('hidden'); }
+        
+        function createNewChatRoom() {
+            const name = document.getElementById('new-target-name').value.trim();
+            if (!name) return;
+            const newId = 'chat-' + Date.now();
+            state.chats.push({
+                id: newId, targetName: name,
+                messages: [{ sender: 'system', text: `Ruang chat rahasia aktif. Kamu sekarang berhadapan secara imajiner dengan ${name}. Tulis kemarahanmu tanpa takut.` }]
+            });
+            saveStateToLocalStorage();
+            initChatList();
+            closeNewChatModal();
+            switchTab(`chat-${newId}`);
+        }
+
+        function deleteChatRoom(chatId) {
+            state.chats = state.chats.filter(c => c.id !== chatId);
+            if (state.activeChatId === chatId) state.activeChatId = 'chat-default';
+            saveStateToLocalStorage();
+            initChatList();
+            switchTab('chat-default');
+        }
+
+        function loadChatMessageRoom(chatId) {
+            const chat = state.chats.find(c => c.id === chatId);
+            if (!chat) return;
+            document.getElementById('chat-header-title').innerText = chat.targetName;
+            document.getElementById('chat-header-avatar').innerText = chat.targetName.charAt(0).toUpperCase();
+            
+            const area = document.getElementById('chat-messages-area');
+            area.innerHTML = '';
+            chat.messages.forEach(msg => {
+                const b = document.createElement('div');
+                if (msg.sender === 'system') {
+                    b.className = "flex justify-center my-2";
+                    b.innerHTML = `<span class="bg-spiral-card text-slate-500 text-[11px] font-semibold px-3 py-1 rounded-full border border-spiral-border shadow-sm">${msg.text}</span>`;
+                } else {
+                    b.className = "flex justify-end";
+                    b.innerHTML = `<div class="bg-gradient-to-br from-spiral-main to-spiral-skyline text-white rounded-2xl rounded-tr-sm px-4 py-2.5 max-w-md text-sm shadow-md">${msg.text}</div>`;
+                }
+                area.appendChild(b);
+            });
+            area.scrollTop = area.scrollHeight;
+
+            // Memperbarui visualisasi active state pada daftar room chat di sidebar
+            initChatList();
+        }
+
+        function sendFakeChatMessage() {
+            const input = document.getElementById('chat-input-message');
+            const text = input.value.trim();
+            if (!text) return;
+            const chat = state.chats.find(c => c.id === state.activeChatId);
+            if (!chat) return;
+            chat.messages.push({ sender: 'me', text: text });
+            input.value = '';
+            saveStateToLocalStorage();
+            loadChatMessageRoom(state.activeChatId);
+        }
+
+        // ==========================================
+        // WHITEBOARD CONTROLS (GARIS DIJAMIN MULUS & AKURAT)
+        // ==========================================
+        let canvas, ctx;
+        let isDrawing = false;
+        let brushColor = '#4E8577';
+        let brushSize = 5;
+
+        function initWhiteboard() {
+            canvas = document.getElementById('whiteboard-canvas');
+            ctx = canvas.getContext('2d');
+
+            canvas.addEventListener('mousedown', startDrawing);
+            canvas.addEventListener('mousemove', draw);
+            canvas.addEventListener('mouseup', stopDrawing);
+            canvas.addEventListener('mouseleave', stopDrawing);
+
+            canvas.addEventListener('touchstart', (e) => {
+                const touch = e.touches[0];
+                startDrawing(touch);
+            });
+            canvas.addEventListener('touchmove', (e) => {
+                const touch = e.touches[0];
+                draw(touch);
+            });
+            canvas.addEventListener('touchend', stopDrawing);
+
+            const slider = document.getElementById('brush-size-slider');
+            slider.addEventListener('input', (e) => {
+                brushSize = e.target.value;
+                document.getElementById('brush-size-display').innerText = `${brushSize}px`;
+            });
+
+            window.addEventListener('resize', resizeCanvasToFit);
+        }
+
+        function getCanvasCoordinates(e) {
+            const rect = canvas.getBoundingClientRect();
+            return {
+                x: (e.clientX - rect.left) * (canvas.width / rect.width),
+                y: (e.clientY - rect.top) * (canvas.height / rect.height)
+            };
+        }
+
+        function resizeCanvasToFit() {
+            if (!canvas || state.activeTab !== 'whiteboard') return;
+            const wrapper = document.getElementById('canvas-wrapper');
+            const tempImg = canvas.toDataURL();
+            
+            canvas.width = wrapper.clientWidth;
+            canvas.height = wrapper.clientHeight;
+            
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            
+            const img = new Image();
+            img.src = tempImg;
+            img.onload = () => { ctx.drawImage(img, 0, 0); };
+        }
+
+        function startDrawing(e) {
+            isDrawing = true;
+            ctx.beginPath();
+            const coords = getCanvasCoordinates(e);
+            ctx.moveTo(coords.x, coords.y);
+        }
+
+        function draw(e) {
+            if (!isDrawing) return;
+            const coords = getCanvasCoordinates(e);
+            
+            ctx.lineWidth = brushSize;
+            ctx.strokeStyle = brushColor;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            
+            ctx.lineTo(coords.x, coords.y);
+            ctx.stroke();
+        }
+
+        function stopDrawing() {
+            isDrawing = false;
+            ctx.beginPath();
+        }
+
+        function changeBrushColor(color) {
+            brushColor = color;
+            document.querySelectorAll('[id^="color-"]').forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-spiral-skyline', 'animate-pulse');
+            });
+            const currentSelected = Array.from(document.querySelectorAll('[id^="color-"]')).find(btn => {
+                return btn.getAttribute('onclick')?.includes(color);
+            });
+            if (currentSelected) {
+                currentSelected.classList.add('ring-2', 'ring-spiral-skyline', 'animate-pulse');
+            }
+        }
+
+        function clearWhiteboard() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        function saveWhiteboardToGallery() {
+            const dataURL = canvas.toDataURL();
+            const timestamp = new Date().toLocaleString('id-ID');
+
+            if (state.editingDrawingId) {
+                const index = state.drawings.findIndex(d => d.id === state.editingDrawingId);
+                if (index !== -1) {
+                    state.drawings[index].imgSrc = dataURL;
+                    state.drawings[index].date = timestamp + " (Telah Diedit)";
+                }
+                triggerToast("Coretan berhasil diperbarui!");
+                cancelWhiteboardEdit();
+            } else {
+                state.drawings.unshift({ id: 'draw-' + Date.now(), imgSrc: dataURL, date: timestamp });
+                triggerToast("Coretan baru berhasil ditambahkan!");
+            }
+
+            saveStateToLocalStorage();
+            renderGallery();
+        }
+
+        function loadDrawingToCanvas(id) {
+            const draw = state.drawings.find(d => d.id === id);
+            if (!draw) return;
+
+            clearWhiteboard();
+            const img = new Image();
+            img.src = draw.imgSrc;
+            img.onload = () => {
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            };
+
+            state.editingDrawingId = draw.id;
+            document.getElementById('whiteboard-title-label').innerText = "Edit Coretan";
+            document.getElementById('btn-cancel-draw-edit').classList.remove('hidden');
+            document.getElementById('btn-save-draw').innerHTML = `<i class="fa-solid fa-arrows-rotate mr-1.5"></i> Perbarui Coretan`;
+            
+            triggerToast("Coretan dimuat ke kanvas!");
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function cancelWhiteboardEdit() {
+            state.editingDrawingId = null;
+            document.getElementById('whiteboard-title-label').innerText = "Whiteboard";
+            document.getElementById('btn-cancel-draw-edit').classList.add('hidden');
+            document.getElementById('btn-save-draw').innerHTML = `<i class="fa-solid fa-floppy-disk mr-1.5"></i> Simpan ke Galeri`;
+            clearWhiteboard();
+        }
+
+        function downloadImageHelper(dataUrl, filename) {
+            const link = document.createElement('a');
+            link.href = dataUrl;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            triggerToast("Gambar berhasil diunduh ke perangkat!");
+        }
+
+        function renderGallery() {
+            const container = document.getElementById('gallery-container');
+            container.innerHTML = '';
+            if (state.drawings.length === 0) {
+                container.innerHTML = `<div class="col-span-full py-6 text-center text-slate-400 text-xs">Galeri coretan kosong. Yuk, mulailah mencoret.</div>`;
+                return;
+            }
+            state.drawings.forEach(draw => {
+                const card = document.createElement('div');
+                card.className = "bg-spiral-card p-3 rounded-2xl border border-spiral-border shadow-sm space-y-2 relative cursor-pointer hover:border-spiral-main transition-all group";
+                card.setAttribute('onclick', `loadDrawingToCanvas('${draw.id}')`);
+                card.innerHTML = `
+                    <div class="h-32 w-full bg-spiral-bg rounded-lg overflow-hidden relative border border-spiral-border">
+                        <img src="${draw.imgSrc}" class="w-full h-full object-contain">
+                        <div class="absolute inset-0 bg-slate-900/10 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-all">
+                            <span class="bg-white text-slate-700 text-[10px] font-bold px-2 py-1 rounded-full shadow"><i class="fa-solid fa-pencil"></i> Edit</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between text-[10px] text-slate-400 font-bold">
+                        <span>${draw.date}</span>
+                        <div class="flex gap-1">
+                            <button onclick="event.stopPropagation(); downloadImageHelper('${draw.imgSrc}', 'whiteboard-${draw.id}.png')" class="hover:text-spiral-main p-1" title="Unduh gambar"><i class="fa-solid fa-download"></i></button>
+                            <button onclick="event.stopPropagation(); deleteDrawing('${draw.id}')" class="hover:text-red-500 p-1" title="Hapus"><i class="fa-solid fa-trash-can"></i></button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function deleteDrawing(id) {
+            state.drawings = state.drawings.filter(d => d.id !== id);
+            if (state.editingDrawingId === id) cancelWhiteboardEdit();
+            saveStateToLocalStorage(); 
+            renderGallery();
+        }
+
+        // ==========================================
+        // JURNAL & REFLECTION CONTROLS
+        // ==========================================
+        function generateRandomQuestion() {
+            const prefix = PERTANYAAN_AWALAN[Math.floor(Math.random() * PERTANYAAN_AWALAN.length)];
+            const subject = PERTANYAAN_SUBJEK[Math.floor(Math.random() * PERTANYAAN_SUBJEK.length)];
+            const suffix = PERTANYAAN_AKHIRAN[Math.floor(Math.random() * PERTANYAAN_AKHIRAN.length)];
+            
+            const question = `${prefix}${subject}${suffix}`;
+            document.getElementById('journal-question').innerText = `"${question}"`;
+        }
+
+        function saveJournalEntry() {
+            const text = document.getElementById('journal-text').value.trim();
+            const question = document.getElementById('journal-question').innerText;
+            if (!text) return;
+
+            const timestamp = new Date().toLocaleString('id-ID');
+
+            if (state.editingJournalId) {
+                const index = state.journals.findIndex(j => j.id === state.editingJournalId);
+                if (index !== -1) {
+                    state.journals[index].question = question;
+                    state.journals[index].text = text;
+                    state.journals[index].date = timestamp + " (Telah Diedit)";
+                }
+                triggerToast("Catatan jurnal berhasil diperbarui!");
+                cancelJournalEdit();
+            } else {
+                state.journals.unshift({ id: 'j-' + Date.now(), question, text, date: timestamp });
+                triggerToast("Jurnal refleksi berhasil disimpan!");
+            }
+
+            document.getElementById('journal-text').value = '';
+            saveStateToLocalStorage(); 
+            renderPastJournals();
+        }
+
+        function loadJournalToEditor(id) {
+            const entry = state.journals.find(j => j.id === id);
+            if (!entry) return;
+
+            document.getElementById('journal-question').innerText = entry.question;
+            document.getElementById('journal-text').value = entry.text;
+
+            state.editingJournalId = entry.id;
+            document.getElementById('btn-cancel-journal').classList.remove('hidden');
+            document.getElementById('btn-save-journal').innerText = "Perbarui Jurnal";
+            
+            triggerToast("Catatan jurnal dimuat!");
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function cancelJournalEdit() {
+            state.editingJournalId = null;
+            document.getElementById('journal-text').value = '';
+            document.getElementById('btn-cancel-journal').classList.add('hidden');
+            document.getElementById('btn-save-journal').innerText = "Simpan Jurnal";
+            generateRandomQuestion();
+        }
+
+        function renderPastJournals() {
+            const container = document.getElementById('journal-list');
+            container.innerHTML = '';
+            if (state.journals.length === 0) {
+                container.innerHTML = `<div class="py-6 text-center text-slate-400 text-xs">Belum ada catatan refleksi yang tersimpan. Tulis sesuatu saat kamu siap.</div>`;
+                return;
+            }
+            state.journals.forEach(entry => {
+                const item = document.createElement('div');
+                item.className = "bg-spiral-card p-5 rounded-2xl border border-spiral-border shadow-sm space-y-2 cursor-pointer hover:border-spiral-main transition-all group";
+                item.setAttribute('onclick', `loadJournalToEditor('${entry.id}')`);
+                item.innerHTML = `
+                    <div class="flex justify-between items-center text-xs text-slate-400 font-bold">
+                        <span class="text-spiral-main bg-spiral-paleBg px-2 py-0.5 rounded-full">${entry.date}</span>
+                        <div class="flex items-center gap-2">
+                            <span class="opacity-0 group-hover:opacity-100 text-[10px] text-spiral-main transition-all"><i class="fa-solid fa-pen-to-square"></i> Edit</span>
+                            <button onclick="event.stopPropagation(); deleteJournalEntry('${entry.id}')" class="hover:text-red-500 p-1"><i class="fa-solid fa-trash-can"></i></button>
+                        </div>
+                    </div>
+                    <p class="text-xs font-medium italic text-slate-500">${entry.question}</p>
+                    <p class="text-sm text-spiral-text whitespace-pre-wrap pt-2 border-t border-spiral-border">${entry.text}</p>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        function deleteJournalEntry(id) {
+            state.journals = state.journals.filter(j => j.id !== id);
+            if (state.editingJournalId === id) cancelJournalEdit();
+            saveStateToLocalStorage(); 
+            renderPastJournals();
+        }
+
+        // ==========================================
+        // STAMP CREATOR CONTROLS
+        // ==========================================
+        let stampSource = 'file';
+        let cameraStream = null;
+        let selectedStampColor = '#4E8577';
+        let uploadedImageSrc = '';
+
+        function initStampCreator() {
+            const fileInput = document.getElementById('stamp-image-upload');
+            fileInput.addEventListener('change', handleStampImageUpload);
+
+            const zoomSlider = document.getElementById('stamp-zoom-slider');
+            const xSlider = document.getElementById('stamp-x-slider');
+            const ySlider = document.getElementById('stamp-y-slider');
+            const descInput = document.getElementById('stamp-desc');
+            const valueInput = document.getElementById('stamp-postage-value');
+
+            const updateStampPreview = () => {
+                const img = document.getElementById('stamp-preview-img');
+                const zoom = zoomSlider.value;
+                const x = xSlider.value;
+                const y = ySlider.value;
+
+                document.getElementById('stamp-zoom-val').innerText = `${zoom}%`;
+                img.style.transform = `scale(${zoom / 100}) translate(${x}px, ${y}px)`;
+                
+                document.getElementById('stamp-live-desc-text').innerText = descInput.value || "Energi Positifku";
+                document.getElementById('stamp-live-cost').innerText = valueInput.value || "HAPPY";
+            };
+
+            zoomSlider.addEventListener('input', updateStampPreview);
+            xSlider.addEventListener('input', updateStampPreview);
+            ySlider.addEventListener('input', updateStampPreview);
+            descInput.addEventListener('input', updateStampPreview);
+            valueInput.addEventListener('input', updateStampPreview);
+        }
+
+        function setStampSource(source) {
+            stampSource = source;
+            const btnFile = document.getElementById('btn-src-file');
+            const btnCam = document.getElementById('btn-src-cam');
+            const fileContainer = document.getElementById('stamp-file-input-container');
+            const camContainer = document.getElementById('stamp-camera-container');
+
+            if (source === 'file') {
+                btnFile.className = "py-2 text-xs font-bold rounded-lg border-2 border-spiral-main bg-spiral-main text-white";
+                btnCam.className = "py-2 text-xs font-bold rounded-lg border-2 border-spiral-border text-slate-400 hover:border-spiral-main hover:text-spiral-main";
+                fileContainer.classList.remove('hidden');
+                camContainer.classList.add('hidden');
+                stopCamera();
+            } else {
+                btnCam.className = "py-2 text-xs font-bold rounded-lg border-2 border-spiral-main bg-spiral-main text-white";
+                btnFile.className = "py-2 text-xs font-bold rounded-lg border-2 border-spiral-border text-slate-400 hover:border-spiral-main hover:text-spiral-main";
+                camContainer.classList.remove('hidden');
+                fileContainer.classList.add('hidden');
+                startCamera();
+            }
+        }
+
+        function startCamera() {
+            const video = document.getElementById('camera-feed');
+            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } })
+                    .then(stream => {
+                        cameraStream = stream;
+                        video.srcObject = stream;
+                    })
+                    .catch(err => {
+                        triggerToast("Tidak bisa mengakses kamera.");
+                        setStampSource('file');
+                    });
+            }
+        }
+
+        function stopCamera() {
+            if (cameraStream) {
+                cameraStream.getTracks().forEach(track => track.stop());
+                cameraStream = null;
+            }
+        }
+
+        function captureCameraPhoto() {
+            const video = document.getElementById('camera-feed');
+            const tempCanvas = document.createElement('canvas');
+            tempCanvas.width = video.videoWidth || 640;
+            tempCanvas.height = video.videoHeight || 480;
+            const tempCtx = tempCanvas.getContext('2d');
+            tempCtx.drawImage(video, 0, 0, tempCanvas.width, tempCanvas.height);
+
+            uploadedImageSrc = tempCanvas.toDataURL('image/png');
+            document.getElementById('stamp-preview-img').src = uploadedImageSrc;
+            triggerToast("Foto berhasil diambil!");
+        }
+
+        function handleStampImageUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                uploadedImageSrc = event.target.result;
+                document.getElementById('stamp-preview-img').src = uploadedImageSrc;
+                triggerToast("Foto stamp diunggah!");
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function setStampFrameColor(color) {
+            selectedStampColor = color;
+            const liveFrameWrapper = document.getElementById('stamp-live-frame-wrapper');
+            const liveBrand = document.getElementById('stamp-live-brand');
+            
+            liveFrameWrapper.style.color = color;
+            liveBrand.style.color = color;
+        }
+
+        function resetStampCreator() {
+            document.getElementById('stamp-zoom-slider').value = 100;
+            document.getElementById('stamp-x-slider').value = 0;
+            document.getElementById('stamp-y-slider').value = 0;
+            document.getElementById('stamp-desc').value = '';
+            document.getElementById('stamp-postage-value').value = 'HAPPY';
+            document.getElementById('stamp-preview-img').src = "https://placehold.co/400x500/4E8577/ffffff?text=Momen+Indahmu";
+            setStampFrameColor('#4E8577');
+            uploadedImageSrc = '';
+            document.getElementById('stamp-zoom-val').innerText = '100%';
+            triggerToast("Pembuat stamp di-reset.");
+        }
+
+        function generateAndSaveStamp() {
+            const canvasRender = document.getElementById('stamp-rendering-canvas');
+            const renderCtx = canvasRender.getContext('2d');
+            const previewImg = document.getElementById('stamp-preview-img');
+
+            const width = 300;
+            const height = 380;
+
+            renderCtx.clearRect(0, 0, width, height);
+            
+            // 1. Gambar latar belakang berwarna stamp
+            renderCtx.fillStyle = selectedStampColor;
+            renderCtx.fillRect(0, 0, width, height);
+
+            // 2. Potong gerigi bergelombang sejati (Transparan sempurna di pojok!)
+            renderCtx.save();
+            renderCtx.globalCompositeOperation = 'destination-out';
+            renderCtx.fillStyle = '#ffffff';
+
+            const toothRadius = 6;
+            const spacing = 16;
+
+            // Lubang atas & bawah
+            for (let x = 0; x <= width; x += spacing) {
+                renderCtx.beginPath();
+                renderCtx.arc(x, 0, toothRadius, 0, Math.PI * 2);
+                renderCtx.fill();
+
+                renderCtx.beginPath();
+                renderCtx.arc(x, height, toothRadius, 0, Math.PI * 2);
+                renderCtx.fill();
+            }
+
+            // Lubang kiri & kanan
+            for (let y = 0; y <= height; y += spacing) {
+                renderCtx.beginPath();
+                renderCtx.arc(0, y, toothRadius, 0, Math.PI * 2);
+                renderCtx.fill();
+
+                renderCtx.beginPath();
+                renderCtx.arc(width, y, toothRadius, 0, Math.PI * 2);
+                renderCtx.fill();
+            }
+            renderCtx.restore();
+
+            // 3. Gambar isi putih di bagian dalam
+            renderCtx.fillStyle = '#ffffff';
+            renderCtx.fillRect(15, 15, width - 30, height - 30);
+
+            // 4. Tambahkan Teks Merek & Biaya
+            renderCtx.fillStyle = selectedStampColor;
+            renderCtx.font = "bold 11px Montserrat, sans-serif";
+            renderCtx.textAlign = "left";
+            renderCtx.fillText("I CAN ANGRY", 24, 34);
+
+            const costText = document.getElementById('stamp-postage-value').value || "HAPPY";
+            renderCtx.textBaseline = "alphabetic";
+            renderCtx.textAlign = "right";
+            renderCtx.fillText(costText, width - 24, 34);
+
+            const photoX = 24;
+            const photoY = 48;
+            const photoW = width - 48;
+            const photoH = height - 100;
+
+            renderCtx.save();
+            renderCtx.beginPath();
+            renderCtx.rect(photoX, photoY, photoW, photoH);
+            renderCtx.clip();
+
+            renderCtx.fillStyle = "#fafcfc";
+            renderCtx.fillRect(photoX, photoY, photoW, photoH);
+
+            const zoom = document.getElementById('stamp-zoom-slider').value / 100;
+            const shiftX = parseFloat(document.getElementById('stamp-x-slider').value);
+            const shiftY = parseFloat(document.getElementById('stamp-y-slider').value);
+
+            const imgObj = new Image();
+            imgObj.crossOrigin = "anonymous";
+            imgObj.src = previewImg.src;
+
+            imgObj.onload = () => {
+                const imgW = photoW * zoom;
+                const imgH = photoH * zoom;
+                const drawX = photoX + (photoW - imgW) / 2 + shiftX;
+                const drawY = photoY + (photoH - imgH) / 2 + shiftY;
+
+                renderCtx.drawImage(imgObj, drawX, drawY, imgW, imgH);
+                renderCtx.restore();
+
+                renderCtx.fillStyle = '#475569';
+                renderCtx.font = "bold 9px Montserrat, sans-serif";
+                renderCtx.textAlign = "center";
+                const stampDesc = document.getElementById('stamp-desc').value || "Energi Positifku";
+                renderCtx.fillText(stampDesc.toUpperCase(), width / 2, height - 28);
+
+                const savedURL = canvasRender.toDataURL();
+
+                const stampData = {
+                    id: state.editingStampId || 'stamp-' + Date.now(),
+                    imgSrc: savedURL,
+                    rawImgSrc: uploadedImageSrc || previewImg.src,
+                    zoom: document.getElementById('stamp-zoom-slider').value,
+                    x: shiftX,
+                    y: shiftY,
+                    color: selectedStampColor,
+                    postage: costText,
+                    desc: stampDesc,
+                    date: new Date().toLocaleDateString('id-ID')
+                };
+
+                if (state.editingStampId) {
+                    const index = state.stamps.findIndex(s => s.id === state.editingStampId);
+                    if (index !== -1) {
+                        state.stamps[index] = stampData;
+                        state.stamps[index].date = new Date().toLocaleDateString('id-ID') + " (Diedit)";
+                    }
+                    triggerToast("Stampel berhasil diperbarui!");
+                    cancelStampEdit();
+                } else {
+                    state.stamps.unshift(stampData);
+                    triggerToast("Stampel baru berhasil disimpan!");
+                }
+
+                saveStateToLocalStorage();
+                renderStampsGallery();
+            };
+        }
+
+        function loadStampToCreator(id) {
+            const stamp = state.stamps.find(s => s.id === id);
+            if (!stamp) return;
+
+            uploadedImageSrc = stamp.rawImgSrc;
+            document.getElementById('stamp-preview-img').src = stamp.rawImgSrc;
+            document.getElementById('stamp-zoom-slider').value = stamp.zoom;
+            document.getElementById('stamp-x-slider').value = stamp.x;
+            document.getElementById('stamp-y-slider').value = stamp.y;
+            document.getElementById('stamp-desc').value = stamp.desc;
+            document.getElementById('stamp-postage-value').value = stamp.postage;
+            setStampFrameColor(stamp.color);
+
+            document.getElementById('stamp-zoom-val').innerText = `${stamp.zoom}%`;
+            document.getElementById('stamp-live-desc-text').innerText = stamp.desc;
+            document.getElementById('stamp-live-cost').innerText = stamp.postage;
+            document.getElementById('stamp-preview-img').style.transform = `scale(${stamp.zoom / 100}) translate(${stamp.x}px, ${stamp.y}px)`;
+
+            state.editingStampId = stamp.id;
+            document.getElementById('stamp-title-label').innerText = "Edit Stamp";
+            document.getElementById('btn-cancel-stamp').classList.remove('hidden');
+            document.getElementById('btn-save-stamp').innerHTML = `<i class="fa-solid fa-arrows-rotate mr-1.5"></i> Perbarui Stamp`;
+
+            triggerToast("Stamp dimuat!");
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function cancelStampEdit() {
+            state.editingStampId = null;
+            document.getElementById('stamp-title-label').innerText = "Stamp Kebahagiaan";
+            document.getElementById('btn-cancel-stamp').classList.add('hidden');
+            document.getElementById('btn-save-stamp').innerHTML = `Simpan Stamp ke Album`;
+            resetStampCreator();
+        }
+
+        function renderStampsGallery() {
+            const container = document.getElementById('stamps-gallery-container');
+            container.innerHTML = '';
+
+            if (state.stamps.length === 0) {
+                container.innerHTML = `<div class="col-span-full py-8 text-center text-slate-400 text-xs text-semibold">Album stamp kosong. Tanam jangkar bahagia pertamamu!</div>`;
+                return;
+            }
+
+            state.stamps.forEach(stamp => {
+                const card = document.createElement('div');
+                card.className = "bg-spiral-card p-3 rounded-2xl border border-spiral-border shadow-sm space-y-3 flex flex-col items-center relative cursor-pointer hover:border-spiral-main transition-all group";
+                card.setAttribute('onclick', `loadStampToCreator('${stamp.id}')`);
+                card.innerHTML = `
+                    <div class="w-full max-w-[180px] aspect-[3/3.8] overflow-hidden rounded-md border border-spiral-border shadow-inner relative">
+                        <img src="${stamp.imgSrc}" class="w-full h-full object-contain">
+                        <div class="absolute inset-0 bg-slate-900/10 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-all">
+                            <span class="bg-white text-slate-700 text-[10px] font-bold px-2 py-1 rounded-full shadow"><i class="fa-solid fa-pencil"></i> Edit</span>
+                        </div>
+                    </div>
+                    <div class="w-full flex items-center justify-between text-[10px] text-slate-400 font-bold px-1">
+                        <span>${stamp.date}</span>
+                        <div class="flex gap-1">
+                            <button onclick="event.stopPropagation(); downloadImageHelper('${stamp.imgSrc}', 'stamp-${stamp.id}.png')" class="hover:text-spiral-main p-1" title="Unduh stampel"><i class="fa-solid fa-download"></i></button>
+                            <button onclick="event.stopPropagation(); deleteStamp('${stamp.id}')" class="text-slate-300 hover:text-red-500 transition p-1" title="Hapus"><i class="fa-solid fa-trash-can"></i></button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function deleteStamp(id) {
+            state.stamps = state.stamps.filter(s => s.id !== id);
+            if (state.editingStampId === id) cancelStampEdit();
+            saveStateToLocalStorage(); 
+            renderStampsGallery();
+        }
+
+        // ==========================================
+        // PHOTO BOX / CAPTURE MOMENT CONTROLLER
+        // ==========================================
+        let photoboxSource = 'file';
+        let photoboxCameraStream = null;
+
+        const PHOTOBOX_TEXT_PRESETS = {
+            "1": { header: "I CAN ANGRY", footer: "I'm angry, but I still love myself" },
+            "2": { header: "I CAN ANGRY", footer: "I can angry, but tomorrow is mine" },
+            "3": { header: "I CAN ANGRY", footer: "Angry, but still beautiful and kind" },
+            "4": { header: "I CAN ANGRY", footer: "This anger is valid, but I will grow" },
+            "5": { header: "I CAN ANGRY", footer: "Breathe out, I choose peace" }
+        };
+
+        function initPhotoboxCreator() {
+            const fileInput = document.getElementById('photobox-image-upload');
+            fileInput.addEventListener('change', handlePhotoboxImageUpload);
+
+            const zoomSlider = document.getElementById('photobox-zoom-slider');
+            const xSlider = document.getElementById('photobox-x-slider');
+            const ySlider = document.getElementById('photobox-y-slider');
+            const headerInput = document.getElementById('photobox-header-input');
+            const footerInput = document.getElementById('photobox-footer-input');
+
+            headerInput.addEventListener('input', (e) => {
+                state.photoboxConfig.headerText = e.target.value;
+                document.getElementById('photobox-live-header-text').innerText = e.target.value;
+            });
+            footerInput.addEventListener('input', (e) => {
+                state.photoboxConfig.footerText = e.target.value;
+                document.getElementById('photobox-live-footer-text').innerText = e.target.value;
+            });
+
+            const updateActiveSpotTransform = () => {
+                const activeIdx = state.photoboxConfig.activeSpotIndex;
+                const spot = state.photoboxConfig.spots[activeIdx];
+                if (!spot) return;
+
+                spot.zoom = parseInt(zoomSlider.value);
+                spot.x = parseInt(xSlider.value);
+                spot.y = parseInt(ySlider.value);
+
+                document.getElementById('photobox-zoom-val').innerText = `${spot.zoom}%`;
+                
+                const liveImg = document.getElementById(`pb-live-img-${activeIdx}`);
+                if (liveImg) {
+                    liveImg.style.transform = `scale(${spot.zoom / 100}) translate(${spot.x}px, ${spot.y}px)`;
+                }
+            };
+
+            zoomSlider.addEventListener('input', updateActiveSpotTransform);
+            xSlider.addEventListener('input', updateActiveSpotTransform);
+            ySlider.addEventListener('input', updateActiveSpotTransform);
+        }
+
+        function setPhotoboxSpots(count) {
+            state.photoboxConfig.spotsCount = count;
+            renderPhotoboxSpotsUI();
+            triggerToast(`Template diubah ke ${count} Spot Foto!`);
+        }
+
+        function setPhotoboxRatio(ratio) {
+            state.photoboxConfig.aspectRatio = ratio;
+            
+            const liveFrameContainer = document.getElementById('photobox-live-frame-container');
+            
+            if (ratio === '1:1') {
+                liveFrameContainer.style.width = '280px';
+                liveFrameContainer.style.aspectRatio = '1/1';
+            } else if (ratio === '9:16') {
+                liveFrameContainer.style.width = '250px';
+                liveFrameContainer.style.aspectRatio = '9/16';
+            } else if (ratio === '16:9') {
+                liveFrameContainer.style.width = '320px';
+                liveFrameContainer.style.aspectRatio = '16/9';
+            } else if (ratio === '4:3') {
+                liveFrameContainer.style.width = '300px';
+                liveFrameContainer.style.aspectRatio = '4/3';
+            }
+
+            ['1-1', '9-16', '16-9', '4-3'].forEach(r => {
+                const btn = document.getElementById(`btn-ratio-${r}`);
+                btn.className = "py-1.5 text-[11px] font-bold rounded-lg border border-spiral-border text-slate-400 hover:border-spiral-main transition";
+            });
+            const selectedBtnId = `btn-ratio-${ratio.replace(':', '-')}`;
+            document.getElementById(selectedBtnId).className = "py-1.5 text-[11px] font-bold rounded-lg border border-spiral-main bg-spiral-paleBg text-spiral-skyline font-extrabold transition";
+
+            renderPhotoboxSpotsUI();
+            triggerToast(`Rasio aspek Foto Box diubah ke ${ratio}!`);
+        }
+
+        function renderFrameColorsSelector() {
+            const container = document.getElementById('pb-frame-colors-container');
+            container.innerHTML = '';
+            
+            FRAME_COLORS_PRESET.forEach((color, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full h-8 rounded border border-spiral-border relative transition shadow-sm";
+                btn.style.backgroundColor = color.bg;
+                btn.title = color.name;
+                btn.setAttribute('onclick', `setPhotoboxFrameColor('${color.bg}', '${color.text}')`);
+                
+                if (state.photoboxConfig.bgColor === color.bg) {
+                    btn.innerHTML = `<span class="absolute inset-0 flex items-center justify-center text-xs" style="color: ${color.text}"><i class="fa-solid fa-check"></i></span>`;
+                }
+                container.appendChild(btn);
+            });
+        }
+
+        function renderPhotoboxSpotsUI() {
+            const count = state.photoboxConfig.spotsCount;
+            const ratio = state.photoboxConfig.aspectRatio;
+            
+            const selectorsContainer = document.getElementById('pb-spot-selectors-container');
+            selectorsContainer.innerHTML = '';
+            for (let i = 0; i < count; i++) {
+                const isActive = state.photoboxConfig.activeSpotIndex === i;
+                const btn = document.createElement('button');
+                btn.className = `py-1.5 text-xs font-bold rounded-lg border transition ${
+                    isActive 
+                        ? 'bg-spiral-main border-spiral-main text-white shadow-sm' 
+                        : 'bg-spiral-card border-spiral-border text-slate-400 hover:border-spiral-main'
+                }`;
+                btn.innerText = `Spot ${i + 1}`;
+                btn.setAttribute('onclick', `selectPhotoboxSpot(${i})`);
+                selectorsContainer.appendChild(btn);
+            }
+
+            document.getElementById('btn-pb-spots-3').className = count === 3 
+                ? 'py-2 text-xs font-bold rounded-lg border-2 border-spiral-main bg-spiral-main text-white'
+                : 'py-2 text-xs font-bold rounded-lg border-2 border-spiral-border text-slate-400 hover:border-spiral-main';
+            document.getElementById('btn-pb-spots-4').className = count === 4 
+                ? 'py-2 text-xs font-bold rounded-lg border-2 border-spiral-main bg-spiral-main text-white'
+                : 'py-2 text-xs font-bold rounded-lg border-2 border-spiral-border text-slate-400 hover:border-spiral-main';
+
+            const liveSpotsContainer = document.getElementById('pb-live-spots-container');
+            liveSpotsContainer.innerHTML = '';
+
+            if (ratio === '16:9') {
+                liveSpotsContainer.className = "flex flex-row gap-1.5 flex-1 w-full justify-center items-center overflow-hidden";
+            } else if (ratio === '1:1' || ratio === '4:3') {
+                if (count === 4) {
+                    liveSpotsContainer.className = "grid grid-cols-2 gap-1.5 flex-1 w-full justify-center items-center overflow-hidden";
+                } else {
+                    liveSpotsContainer.className = "flex flex-col gap-1.5 flex-1 w-full justify-center items-center overflow-hidden";
+                }
+            } else {
+                liveSpotsContainer.className = "flex flex-col gap-1.5 flex-1 w-full justify-center items-center overflow-hidden";
+            }
+
+            for (let i = 0; i < count; i++) {
+                const spot = state.photoboxConfig.spots[i];
+                const isActive = state.photoboxConfig.activeSpotIndex === i;
+                
+                const spotDiv = document.createElement('div');
+                spotDiv.className = `w-full h-full bg-slate-100 rounded border overflow-hidden relative transition ${
+                    isActive ? 'ring-2 ring-spiral-main' : 'border-spiral-border'
+                }`;
+                spotDiv.setAttribute('onclick', `selectPhotoboxSpot(${i})`);
+                
+                if (ratio === '9:16') {
+                    spotDiv.style.height = count === 4 ? '68px' : '90px';
+                } else if (ratio === '16:9') {
+                    spotDiv.style.height = '120px';
+                } else {
+                    spotDiv.style.height = '100px';
+                }
+                
+                const imgPlaceholder = spot.imgSrc ? spot.imgSrc : `https://placehold.co/400x300/E9F1F2/4D6A75?text=Spot+${i + 1}`;
+                
+                spotDiv.innerHTML = `
+                    <img id="pb-live-img-${i}" src="${imgPlaceholder}" class="absolute object-cover w-full h-full" style="transform: scale(${spot.zoom / 100}) translate(${spot.x}px, ${spot.y}px); filter: ${state.photoboxConfig.filter};">
+                    <span class="absolute top-1 left-1 bg-black/60 text-white text-[8px] font-bold px-1.5 py-0.5 rounded">Spot ${i+1}</span>
+                `;
+                liveSpotsContainer.appendChild(spotDiv);
+            }
+
+            const activeSpot = state.photoboxConfig.spots[state.photoboxConfig.activeSpotIndex];
+            document.getElementById('photobox-zoom-slider').value = activeSpot.zoom;
+            document.getElementById('photobox-x-slider').value = activeSpot.x;
+            document.getElementById('photobox-y-slider').value = activeSpot.y;
+            document.getElementById('photobox-zoom-val').innerText = `${activeSpot.zoom}%`;
+            document.getElementById('pb-upload-label').innerText = `Unggah Foto untuk Spot ${state.photoboxConfig.activeSpotIndex + 1}:`;
+            
+            renderFrameColorsSelector();
+        }
+
+        function selectPhotoboxSpot(index) {
+            if (index >= state.photoboxConfig.spotsCount) return;
+            state.photoboxConfig.activeSpotIndex = index;
+            renderPhotoboxSpotsUI();
+        }
+
+        function setPhotoboxSource(source) {
+            photoboxSource = source;
+            const btnFile = document.getElementById('btn-pb-src-file');
+            const btnCam = document.getElementById('btn-pb-src-cam');
+            const fileContainer = document.getElementById('photobox-file-input-container');
+            const camContainer = document.getElementById('photobox-camera-container');
+
+            if (source === 'file') {
+                btnFile.className = "py-2 text-xs font-bold rounded-lg border-2 border-spiral-main bg-spiral-main text-white transition cursor-pointer";
+                btnCam.className = "py-2 text-xs font-bold rounded-lg border-2 border-spiral-border text-slate-400 hover:border-spiral-main hover:text-spiral-main transition cursor-pointer";
+                fileContainer.classList.remove('hidden');
+                camContainer.classList.add('hidden');
+                stopPhotoboxCamera();
+            } else {
+                btnCam.className = "py-2 text-xs font-bold rounded-lg border-2 border-spiral-main bg-spiral-main text-white transition cursor-pointer";
+                btnFile.className = "py-2 text-xs font-bold rounded-lg border-2 border-spiral-border text-slate-400 hover:border-spiral-main hover:text-spiral-main transition cursor-pointer";
+                camContainer.classList.remove('hidden');
+                fileContainer.classList.add('hidden');
+                startPhotoboxCamera();
+            }
+        }
+
+        function startPhotoboxCamera() {
+            const video = document.getElementById('photobox-camera-feed');
+            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } })
+                    .then(stream => {
+                        photoboxCameraStream = stream;
+                        video.srcObject = stream;
+                    })
+                    .catch(err => {
+                        triggerToast("Tidak bisa mengakses kamera.");
+                        setPhotoboxSource('file');
+                    });
+            }
+        }
+
+        function stopPhotoboxCamera() {
+            if (photoboxCameraStream) {
+                photoboxCameraStream.getTracks().forEach(track => track.stop());
+                photoboxCameraStream = null;
+            }
+        }
+
+        function capturePhotoboxPhoto() {
+            const video = document.getElementById('photobox-camera-feed');
+            const tempCanvas = document.createElement('canvas');
+            tempCanvas.width = video.videoWidth || 640;
+            tempCanvas.height = video.videoHeight || 480;
+            const tempCtx = tempCanvas.getContext('2d');
+            tempCtx.drawImage(video, 0, 0, tempCanvas.width, tempCanvas.height);
+
+            const dataUrl = tempCanvas.toDataURL('image/png');
+            const activeIdx = state.photoboxConfig.activeSpotIndex;
+            state.photoboxConfig.spots[activeIdx].imgSrc = dataUrl;
+            
+            renderPhotoboxSpotsUI();
+            triggerToast(`Momen Spot ${activeIdx + 1} berhasil ditangkap!`);
+        }
+
+        function handlePhotoboxImageUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const activeIdx = state.photoboxConfig.activeSpotIndex;
+                state.photoboxConfig.spots[activeIdx].imgSrc = event.target.result;
+                renderPhotoboxSpotsUI();
+                triggerToast(`Foto diunggah ke Spot ${activeIdx + 1}!`);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function applyTextPreset() {
+            const presetId = document.getElementById('pb-text-preset-select').value;
+            if (presetId === 'custom') return;
+
+            const preset = PHOTOBOX_TEXT_PRESETS[presetId];
+            if (preset) {
+                document.getElementById('photobox-header-input').value = preset.header;
+                document.getElementById('photobox-footer-input').value = preset.footer;
+                
+                state.photoboxConfig.headerText = preset.header;
+                state.photoboxConfig.footerText = preset.footer;
+                
+                document.getElementById('photobox-live-header-text').innerText = preset.header;
+                document.getElementById('photobox-live-footer-text').innerText = preset.footer;
+            }
+        }
+
+        function setPhotoboxFrameColor(bgColor, textColor) {
+            state.photoboxConfig.bgColor = bgColor;
+            state.photoboxConfig.textColor = textColor;
+
+            const frameContainer = document.getElementById('photobox-live-frame-container');
+            const headerTxt = document.getElementById('photobox-live-header-text');
+            const footerTxt = document.getElementById('photobox-live-footer-text');
+
+            frameContainer.style.backgroundColor = bgColor;
+            frameContainer.style.color = textColor;
+            headerTxt.style.color = textColor;
+            footerTxt.style.color = textColor;
+            
+            frameContainer.style.borderColor = bgColor;
+
+            renderFrameColorsSelector();
+        }
+
+        function updatePhotoboxLivePreview() {
+            const filterVal = document.getElementById('photobox-filter-select').value;
+            state.photoboxConfig.filter = filterVal;
+            renderPhotoboxSpotsUI();
+        }
+
+        function resetPhotoboxCreator() {
+            state.photoboxConfig.spotsCount = 4;
+            state.photoboxConfig.activeSpotIndex = 0;
+            state.photoboxConfig.spots = [
+                { imgSrc: '', zoom: 100, x: 0, y: 0 },
+                { imgSrc: '', zoom: 100, x: 0, y: 0 },
+                { imgSrc: '', zoom: 100, x: 0, y: 0 },
+                { imgSrc: '', zoom: 100, x: 0, y: 0 }
+            ];
+            state.photoboxConfig.headerText = "I CAN ANGRY";
+            state.photoboxConfig.footerText = "I'm angry but still fine";
+            state.photoboxConfig.bgColor = "#FFFFFF";
+            state.photoboxConfig.textColor = "#4D6A75";
+            state.photoboxConfig.filter = "none";
+
+            document.getElementById('photobox-filter-select').value = 'none';
+            document.getElementById('photobox-header-input').value = 'I CAN ANGRY';
+            document.getElementById('photobox-footer-input').value = "I'm angry but still fine";
+            document.getElementById('pb-text-preset-select').value = 'custom';
+
+            setPhotoboxFrameColor('#FFFFFF', '#4D6A75');
+            setPhotoboxRatio('9:16');
+            triggerToast("Pembuat Capture Moment di-reset.");
+        }
+
+        function generateAndSavePhotobox() {
+            const canvasRender = document.getElementById('photobox-rendering-canvas');
+            const renderCtx = canvasRender.getContext('2d');
+            
+            const count = state.photoboxConfig.spotsCount;
+            const ratio = state.photoboxConfig.aspectRatio;
+
+            let width = 450;
+            let height = 800;
+
+            if (ratio === '1:1') {
+                width = 600;
+                height = 600;
+            } else if (ratio === '16:9') {
+                width = 800;
+                height = 450;
+            } else if (ratio === '4:3') {
+                width = 600;
+                height = 450;
+            }
+
+            canvasRender.width = width;
+            canvasRender.height = height;
+
+            renderCtx.clearRect(0, 0, width, height);
+
+            // 1. Gambar Background Frame
+            renderCtx.fillStyle = state.photoboxConfig.bgColor;
+            renderCtx.fillRect(0, 0, width, height);
+
+            // 2. Judul Atas
+            renderCtx.fillStyle = state.photoboxConfig.textColor;
+            renderCtx.font = "bold 16px Montserrat, sans-serif";
+            renderCtx.textBaseline = "top";
+            renderCtx.textAlign = "center";
+            renderCtx.fillText(state.photoboxConfig.headerText.toUpperCase(), width / 2, 20);
+
+            let spotCoords = [];
+            const borderMargin = 25;
+            const textHeaderOffset = 50;
+            const textFooterOffset = 45;
+            
+            const contentWidth = width - (borderMargin * 2);
+            const contentHeight = height - borderMargin - textHeaderOffset - textFooterOffset;
+
+            if (ratio === '9:16') {
+                const gap = 12;
+                const spotW = contentWidth;
+                const spotH = (contentHeight - (gap * (count - 1))) / count;
+                for (let i = 0; i < count; i++) {
+                    spotCoords.push({
+                        x: borderMargin,
+                        y: borderMargin + textHeaderOffset + (i * (spotH + gap)),
+                        w: spotW,
+                        h: spotH
+                    });
+                }
+            } else if (ratio === '16:9') {
+                const gap = 12;
+                const spotH = contentHeight;
+                const spotW = (contentWidth - (gap * (count - 1))) / count;
+                for (let i = 0; i < count; i++) {
+                    spotCoords.push({
+                        x: borderMargin + (i * (spotW + gap)),
+                        y: borderMargin + textHeaderOffset,
+                        w: spotW,
+                        h: spotH
+                    });
+                }
+            } else {
+                if (count === 4) {
+                    const gap = 12;
+                    const spotW = (contentWidth - gap) / 2;
+                    const spotH = (contentHeight - gap) / 2;
+                    spotCoords = [
+                        { x: borderMargin, y: borderMargin + textHeaderOffset, w: spotW, h: spotH },
+                        { x: borderMargin + spotW + gap, y: borderMargin + textHeaderOffset, w: spotW, h: spotH },
+                        { x: borderMargin, y: borderMargin + textHeaderOffset + spotH + gap, w: spotW, h: spotH },
+                        { x: borderMargin + spotW + gap, y: borderMargin + textHeaderOffset + spotH + gap, w: spotW, h: spotH }
+                    ];
+                } else {
+                    const gap = 12;
+                    const spotW = contentWidth;
+                    const spotH = (contentHeight - (gap * (count - 1))) / count;
+                    for (let i = 0; i < count; i++) {
+                        spotCoords.push({
+                            x: borderMargin,
+                            y: borderMargin + textHeaderOffset + (i * (spotH + gap)),
+                            w: spotW,
+                            h: spotH
+                        });
+                    }
+                }
+            }
+
+            let loadedCount = 0;
+            const totalToLoad = count;
+
+            for (let i = 0; i < count; i++) {
+                const coord = spotCoords[i];
+                const spot = state.photoboxConfig.spots[i];
+
+                renderCtx.save();
+                renderCtx.beginPath();
+                renderCtx.rect(coord.x, coord.y, coord.w, coord.h);
+                renderCtx.clip();
+
+                renderCtx.fillStyle = "#fafcfc";
+                renderCtx.fillRect(coord.x, coord.y, coord.w, coord.h);
+
+                const imgObj = new Image();
+                imgObj.crossOrigin = "anonymous";
+                imgObj.src = spot.imgSrc || `https://placehold.co/400x300/E9F1F2/4D6A75?text=Spot+Foto+${i + 1}`;
+
+                ((index, c, targetImg) => {
+                    targetImg.onload = () => {
+                        const zoom = spot.zoom / 100;
+                        const shiftX = spot.x;
+                        const shiftY = spot.y;
+
+                        const imgW = c.w * zoom;
+                        const imgH = c.h * zoom;
+                        const drawX = c.x + (c.w - imgW) / 2 + shiftX;
+                        const drawY = c.y + (c.h - imgH) / 2 + shiftY;
+
+                        if (state.photoboxConfig.filter !== 'none') {
+                            renderCtx.filter = state.photoboxConfig.filter;
+                        }
+
+                        renderCtx.drawImage(targetImg, drawX, drawY, imgW, imgH);
+                        renderCtx.restore();
+                        renderCtx.filter = 'none';
+
+                        loadedCount++;
+                        if (loadedCount === totalToLoad) {
+                            renderCtx.fillStyle = state.photoboxConfig.textColor;
+                            renderCtx.font = "bold 12px Montserrat, sans-serif";
+                            renderCtx.textAlign = "center";
+                            renderCtx.textBaseline = "bottom";
+                            renderCtx.fillText(state.photoboxConfig.footerText.toUpperCase(), width / 2, height - 15);
+
+                            const savedURL = canvasRender.toDataURL();
+                            const photoboxData = {
+                                id: state.editingPhotoboxId || 'pb-' + Date.now(),
+                                imgSrc: savedURL,
+                                config: JSON.parse(JSON.stringify(state.photoboxConfig)),
+                                date: new Date().toLocaleDateString('id-ID')
+                            };
+
+                            if (state.editingPhotoboxId) {
+                                const index = state.photoboxes.findIndex(p => p.id === state.editingPhotoboxId);
+                                if (index !== -1) {
+                                    state.photoboxes[index] = photoboxData;
+                                    state.photoboxes[index].date = new Date().toLocaleDateString('id-ID') + " (Diedit)";
+                                }
+                                triggerToast("Foto Box berhasil diperbarui!");
+                                cancelPhotoboxEdit();
+                            } else {
+                                state.photoboxes.unshift(photoboxData);
+                                triggerToast("Capture Moment berhasil disimpan!");
+                            }
+
+                            saveStateToLocalStorage();
+                            renderPhotoboxGallery();
+                        }
+                    };
+                })(i, coord, imgObj);
+            }
+        }
+
+        function loadPhotoboxToCreator(id) {
+            const pb = state.photoboxes.find(p => p.id === id);
+            if (!pb) return;
+
+            state.photoboxConfig = JSON.parse(JSON.stringify(pb.config));
+            state.editingPhotoboxId = pb.id;
+
+            document.getElementById('photobox-header-input').value = state.photoboxConfig.headerText;
+            document.getElementById('photobox-footer-input').value = state.photoboxConfig.footerText;
+            document.getElementById('photobox-live-header-text').innerText = state.photoboxConfig.headerText;
+            document.getElementById('photobox-live-footer-text').innerText = state.photoboxConfig.footerText;
+            document.getElementById('photobox-filter-select').value = state.photoboxConfig.filter;
+
+            setPhotoboxFrameColor(state.photoboxConfig.bgColor, state.photoboxConfig.textColor);
+            setPhotoboxRatio(state.photoboxConfig.aspectRatio);
+
+            document.getElementById('photobox-title-label').innerText = "Edit Capture Moment";
+            document.getElementById('btn-cancel-photobox').classList.remove('hidden');
+            document.getElementById('btn-save-photobox').innerHTML = `<i class="fa-solid fa-arrows-rotate mr-1.5"></i> Perbarui Capture Moment`;
+
+            triggerToast("Capture Moment dimuat!");
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function cancelPhotoboxEdit() {
+            state.editingPhotoboxId = null;
+            document.getElementById('photobox-title-label').innerText = "Capture Moment Self-Love";
+            document.getElementById('btn-cancel-photobox').classList.add('hidden');
+            document.getElementById('btn-save-photobox').innerHTML = `Simpan ke Album Capture Moment`;
+            resetPhotoboxCreator();
+        }
+
+        function renderPhotoboxGallery() {
+            const container = document.getElementById('photobox-gallery-container');
+            container.innerHTML = '';
+
+            if (state.photoboxes.length === 0) {
+                container.innerHTML = `<div class="col-span-full py-8 text-center text-slate-400 text-xs font-semibold">Album Capture Moment kosong. Abadikan senyuman terbaikmu!</div>`;
+                return;
+            }
+
+            state.photoboxes.forEach(pb => {
+                const card = document.createElement('div');
+                card.className = "bg-spiral-card p-3 rounded-2xl border border-spiral-border shadow-sm space-y-3 flex flex-col items-center relative cursor-pointer hover:border-spiral-main transition-all group";
+                card.setAttribute('onclick', `loadPhotoboxToCreator('${pb.id}')`);
+                card.innerHTML = `
+                    <div class="w-full max-w-[150px] aspect-[1/1.5] overflow-hidden rounded-md border border-spiral-border shadow-inner relative">
+                        <img src="${pb.imgSrc}" class="w-full h-full object-contain bg-slate-50">
+                        <div class="absolute inset-0 bg-slate-900/10 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-all">
+                            <span class="bg-white text-slate-700 text-[10px] font-bold px-2.5 py-1 rounded-full shadow"><i class="fa-solid fa-pencil"></i> Edit</span>
+                        </div>
+                    </div>
+                    <div class="w-full flex items-center justify-between text-[10px] text-slate-400 font-bold px-1">
+                        <span>${pb.date}</span>
+                        <div class="flex gap-1">
+                            <button onclick="event.stopPropagation(); downloadImageHelper('${pb.imgSrc}', 'photobox-${pb.id}.png')" class="hover:text-spiral-main p-1" title="Unduh"><i class="fa-solid fa-download"></i></button>
+                            <button onclick="event.stopPropagation(); deletePhotobox('${pb.id}')" class="text-slate-300 hover:text-red-500 transition p-1" title="Hapus"><i class="fa-solid fa-trash-can"></i></button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function deletePhotobox(id) {
+            state.photoboxes = state.photoboxes.filter(p => p.id !== id);
+            if (state.editingPhotoboxId === id) cancelPhotoboxEdit();
+            saveStateToLocalStorage(); 
+            renderPhotoboxGallery();
+        }
+
+        // ==========================================
+        // DAILY HABITS TRACKER LOGIC WITH RECAP
+        // ==========================================
+        function initHabitsTracker() {
+            renderHabitsList();
+            renderHabitsRecap();
+        }
+
+        function checkDailyHabitReset() {
+            const todayStr = new Date().toDateString();
+            if (state.lastHabitDate !== todayStr) {
+                if (state.lastHabitDate) {
+                    saveHabitDayToHistory(state.lastHabitDate);
+                }
+                state.habits.forEach(h => h.completed = false);
+                state.lastHabitDate = todayStr;
+                saveStateToLocalStorage();
+            }
+        }
+
+        function saveHabitDayToHistory(dateStr) {
+            state.habitsHistory = state.habitsHistory || [];
+            const existingIdx = state.habitsHistory.findIndex(h => h.dateString === dateStr);
+            
+            const total = state.habits.length;
+            const done = state.habits.filter(h => h.completed).length;
+            const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+            
+            const dayName = new Date(dateStr).toLocaleDateString('id-ID', { weekday: 'short' });
+            
+            const logEntry = {
+                dateString: dateStr,
+                dayLabel: dayName,
+                percent: pct,
+                doneCount: done,
+                totalCount: total
+            };
+            
+            if (existingIdx !== -1) {
+                state.habitsHistory[existingIdx] = logEntry;
+            } else {
+                state.habitsHistory.push(logEntry);
+            }
+            
+            if (state.habitsHistory.length > 7) {
+                state.habitsHistory.shift();
+            }
+            
+            saveStateToLocalStorage();
+        }
+
+        function clearHabitsHistory() {
+            state.habitsHistory = [];
+            saveStateToLocalStorage();
+            renderHabitsRecap();
+            triggerToast("Riwayat kebiasaan berhasil dihapus!");
+        }
+
+        function renderHabitsRecap() {
+            const container = document.getElementById('habits-recap-container');
+            if (!container) return;
+            container.innerHTML = '';
+            
+            state.habitsHistory = state.habitsHistory || [];
+            
+            if (state.habitsHistory.length === 0) {
+                container.className = "text-center py-4 text-slate-400 text-xs col-span-full";
+                container.innerHTML = "Belum ada recap mingguan. Selesaikan kebiasaan harimu untuk mulai mengumpulkan riwayat.";
+                return;
+            } else {
+                container.className = "grid grid-cols-7 gap-2 text-center";
+            }
+            
+            state.habitsHistory.forEach(log => {
+                const dayCol = document.createElement('div');
+                dayCol.className = "flex flex-col items-center gap-2 p-2 bg-spiral-bg rounded-xl border border-spiral-border";
+                dayCol.innerHTML = `
+                    <span class="text-[11px] font-bold text-slate-400">${log.dayLabel}</span>
+                    <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-24 flex items-end overflow-hidden relative">
+                        <div class="bg-spiral-main w-full transition-all duration-500" style="height: ${log.percent}%"></div>
+                    </div>
+                    <span class="text-[10px] font-bold text-spiral-skyline">${log.percent}%</span>
+                `;
+                container.appendChild(dayCol);
+            });
+        }
+
+        function renderHabitsList() {
+            const container = document.getElementById('habits-list-container');
+            container.innerHTML = '';
+
+            state.habits.forEach((habit, idx) => {
+                const isChecked = habit.completed;
+                const habitDiv = document.createElement('div');
+                habitDiv.className = `flex items-center justify-between p-3 rounded-xl border transition-all ${
+                    isChecked 
+                        ? 'bg-spiral-softGreen border-spiral-main/30 text-slate-500' 
+                        : 'bg-spiral-card border-spiral-border text-slate-700 hover:border-spiral-main'
+                }`;
+                
+                habitDiv.innerHTML = `
+                    <div class="flex items-center gap-3 cursor-pointer flex-1" onclick="toggleHabit('${habit.id}')">
+                        <div class="w-5 h-5 rounded-md border flex items-center justify-center transition ${
+                            isChecked 
+                                ? 'bg-spiral-main border-spiral-main text-white' 
+                                : 'border-slate-300 bg-spiral-card'
+                        }">
+                            ${isChecked ? '<i class="fa-solid fa-check text-[10px]"></i>' : ''}
+                        </div>
+                        <span class="text-xs font-semibold ${isChecked ? 'line-through text-slate-400' : ''}">${habit.text}</span>
+                    </div>
+                    ${!habit.isPreset ? `
+                        <button onclick="deleteCustomHabient('${habit.id}')" class="text-slate-300 hover:text-red-500 transition p-1">
+                            <i class="fa-solid fa-trash text-xs"></i>
+                        </button>
+                    ` : ''}
+                `;
+                container.appendChild(habitDiv);
+            });
+
+            updateHabitProgressVisual();
+        }
+
+        function toggleHabit(id) {
+            const habit = state.habits.find(h => h.id === id);
+            if (habit) {
+                habit.completed = !habit.completed;
+                
+                const todayStr = new Date().toDateString();
+                saveHabitDayToHistory(todayStr);
+                
+                saveStateToLocalStorage();
+                renderHabitsList();
+                renderHabitsRecap();
+                
+                const total = state.habits.length;
+                const done = state.habits.filter(h => h.completed).length;
+                if (done === total) {
+                    triggerToast("Hebat luar biasa! Semua kebiasaan hari ini selesai!");
+                }
+            }
+        }
+
+        function updateHabitProgressVisual() {
+            const total = state.habits.length;
+            const done = state.habits.filter(h => h.completed).length;
+            const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+            document.getElementById('habit-progress-percent').innerText = `${pct}%`;
+            document.getElementById('habit-progress-summary').innerText = `${done} dari ${total} Kebiasaan Selesai`;
+
+            const circle = document.getElementById('habit-progress-circle');
+            const circumference = 2 * Math.PI * 48; // 301.6
+            const offset = circumference - (pct / 100) * circumference;
+            circle.style.strokeDashoffset = offset;
+
+            document.getElementById('habit-streak-count').innerText = state.habitStreak;
+        }
+
+        function addCustomHabit() {
+            const input = document.getElementById('custom-habit-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            state.habits.push({
+                id: 'custom-h-' + Date.now(),
+                text: text,
+                completed: false,
+                isPreset: false
+            });
+
+            input.value = '';
+            
+            const todayStr = new Date().toDateString();
+            saveHabitDayToHistory(todayStr);
+            
+            saveStateToLocalStorage();
+            renderHabitsList();
+            renderHabitsRecap();
+            triggerToast("Kebiasaan baru ditambahkan!");
+        }
+
+        function deleteCustomHabient(id) {
+            state.habits = state.habits.filter(h => h.id !== id);
+            
+            const todayStr = new Date().toDateString();
+            saveHabitDayToHistory(todayStr);
+            
+            saveStateToLocalStorage();
+            renderHabitsList();
+            renderHabitsRecap();
+        }
+
+        function resetHabitsProgress() {
+            state.habits.forEach(h => h.completed = false);
+            
+            const todayStr = new Date().toDateString();
+            saveHabitDayToHistory(todayStr);
+            
+            saveStateToLocalStorage();
+            renderHabitsList();
+            renderHabitsRecap();
+            triggerToast("Kemajuan harian di-reset.");
+        }
+
+        // ==========================================
+        // OWNER PROFILE CONTROLS (SYNCED SIDEBAR)
+        // ==========================================
+        function renderBiodata() {
+            const profile = state.ownerProfile;
+            
+            document.getElementById('footer-owner-name').innerText = profile.nama;
+            document.getElementById('footer-owner-email').innerText = profile.email;
+            document.getElementById('view-footer-email').innerText = profile.email;
+
+            document.getElementById('view-nama').innerText = profile.nama;
+            document.getElementById('view-kelas').innerText = profile.kelas;
+            document.getElementById('view-dikenal-sebagai').innerText = profile.dikenalSebagai;
+            document.getElementById('view-ingin-dikenal').innerText = profile.inginDikenal;
+            document.getElementById('view-masa-depan').innerText = profile.masaDepan;
+
+            const initials = profile.nama.split(' ').map(n => n[0]).slice(0, 2).join('').toUpperCase();
+            document.getElementById('avatar-letters').innerText = initials || 'FQ';
+            document.getElementById('footer-avatar').innerText = initials || 'FQ';
+            
+            const headerAvatar = document.getElementById('header-avatar-letters');
+            if (headerAvatar) {
+                headerAvatar.innerText = initials || 'FQ';
+            }
+
+            document.getElementById('edit-nama').value = profile.nama;
+            document.getElementById('edit-email').value = profile.email;
+            document.getElementById('edit-kelas').value = profile.kelas;
+            document.getElementById('edit-dikenal-sebagai').value = profile.dikenalSebagai;
+            document.getElementById('edit-ingin-dikenal').value = profile.inginDikenal;
+            document.getElementById('edit-masa-depan').value = profile.masaDepan;
+        }
+    </script>
+</body>
+</html>
